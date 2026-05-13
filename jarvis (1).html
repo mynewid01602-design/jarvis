@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J.A.R.V.I.S — AI Vision Assistant</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cyan: #00d4ff;
+    --orange: #ff6b00;
+    --dark: #020c14;
+    --panel: rgba(0, 212, 255, 0.05);
+    --border: rgba(0, 212, 255, 0.2);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--dark);
+    color: var(--cyan);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none; z-index: 0;
+  }
+  .container { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 20px 16px 40px; }
+  .header { text-align: center; padding: 20px 0 16px; }
+  .logo {
+    font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 900; letter-spacing: 8px;
+    color: var(--cyan); text-shadow: 0 0 20px rgba(0,212,255,0.8), 0 0 40px rgba(0,212,255,0.4);
+    animation: pulse 3s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%,100%{text-shadow:0 0 20px rgba(0,212,255,0.8),0 0 40px rgba(0,212,255,0.4)}
+    50%{text-shadow:0 0 30px rgba(0,212,255,1),0 0 60px rgba(0,212,255,0.6)}
+  }
+  .subtitle { font-size: 11px; letter-spacing: 4px; color: rgba(0,212,255,0.5); margin-top: 4px; }
+  .status-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 12px 0; font-size: 12px; letter-spacing: 2px; color: rgba(0,212,255,0.6); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff88; box-shadow: 0 0 8px #00ff88; animation: blink 2s ease-in-out infinite; }
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .steps-guide {
+    background: rgba(0,255,136,0.05); border: 1px solid rgba(0,255,136,0.2);
+    border-radius: 8px; padding: 14px 16px; margin-bottom: 16px;
+    font-size: 13px; line-height: 1.9; color: rgba(255,255,255,0.7);
+  }
+  .steps-guide b { color: #00ff88; }
+  .steps-guide a { color: var(--cyan); }
+
+  .api-section { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 16px; margin-bottom: 16px; }
+  .section-label { font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 3px; color: rgba(0,212,255,0.5); margin-bottom: 8px; }
+  .api-input-row { display: flex; gap: 8px; }
+  input[type="password"], input[type="text"] {
+    flex: 1; background: rgba(0,0,0,0.4); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 14px; color: var(--cyan);
+    font-family: 'Rajdhani', sans-serif; font-size: 14px; outline: none; transition: border-color 0.3s;
+  }
+  input:focus { border-color: var(--cyan); box-shadow: 0 0 12px rgba(0,212,255,0.2); }
+  .btn {
+    background: transparent; border: 1px solid var(--cyan); color: var(--cyan);
+    font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 2px;
+    padding: 10px 16px; border-radius: 6px; cursor: pointer; transition: all 0.3s; white-space: nowrap;
+  }
+  .btn:hover { background: rgba(0,212,255,0.1); box-shadow: 0 0 16px rgba(0,212,255,0.3); }
+  .btn:active { transform: scale(0.97); }
+  .btn-primary { background: rgba(0,212,255,0.15); }
+  .btn-orange { border-color: var(--orange); color: var(--orange); }
+  .btn-orange:hover { background: rgba(255,107,0,0.1); box-shadow: 0 0 16px rgba(255,107,0,0.3); }
+  .btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+  .camera-section { position: relative; margin-bottom: 16px; }
+  .camera-frame { position: relative; background: #000; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; aspect-ratio: 4/3; }
+  .camera-frame::before { content:''; position:absolute; top:8px; left:8px; width:24px; height:24px; border-top:2px solid var(--cyan); border-left:2px solid var(--cyan); z-index:10; }
+  .camera-frame::after { content:''; position:absolute; bottom:8px; right:8px; width:24px; height:24px; border-bottom:2px solid var(--cyan); border-right:2px solid var(--cyan); z-index:10; }
+  .corner-tr { position:absolute; top:8px; right:8px; width:24px; height:24px; border-top:2px solid var(--cyan); border-right:2px solid var(--cyan); z-index:10; }
+  .corner-bl { position:absolute; bottom:8px; left:8px; width:24px; height:24px; border-bottom:2px solid var(--cyan); border-left:2px solid var(--cyan); z-index:10; }
+  #videoEl { width:100%; height:100%; object-fit:cover; display:block; }
+  .camera-placeholder { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; color:rgba(0,212,255,0.3); gap:12px; }
+  .camera-icon { font-size:48px; opacity:0.4; }
+  .camera-placeholder p { font-size:13px; letter-spacing:2px; }
+
+  .scan-overlay { position:absolute; inset:0; z-index:5; display:none; overflow:hidden; border-radius:8px; }
+  .scan-overlay.active { display:block; }
+  .scan-line { position:absolute; width:100%; height:2px; background:linear-gradient(90deg,transparent,var(--cyan),transparent); box-shadow:0 0 10px var(--cyan); animation:scanMove 1.5s ease-in-out infinite; top:0; }
+  @keyframes scanMove { 0%{top:0%;opacity:1} 100%{top:100%;opacity:0.3} }
+
+  .controls { display:flex; gap:10px; margin-bottom:16px; }
+  .btn-large { flex:1; padding:14px; font-size:11px; letter-spacing:2px; display:flex; align-items:center; justify-content:center; gap:8px; }
+
+  .command-section { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; margin-bottom:16px; }
+  .command-row { display:flex; gap:8px; margin-top:8px; }
+  #commandInput { flex:1; padding:12px 14px; }
+  .mic-btn { width:46px; border:1px solid var(--border); border-radius:6px; background:rgba(0,0,0,0.4); color:var(--cyan); font-size:20px; cursor:pointer; transition:all 0.3s; display:flex; align-items:center; justify-content:center; }
+  .mic-btn:hover { border-color:var(--cyan); background:rgba(0,212,255,0.1); }
+  .mic-btn.listening { border-color:var(--orange); color:var(--orange); animation:micPulse 1s ease-in-out infinite; }
+  @keyframes micPulse { 0%,100%{box-shadow:0 0 8px rgba(255,107,0,0.5)} 50%{box-shadow:0 0 20px rgba(255,107,0,0.8)} }
+
+  .response-section { background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:16px; min-height:120px; }
+  .response-header { display:flex; align-items:center; gap:8px; margin-bottom:12px; }
+  .ai-dot { width:10px; height:10px; border-radius:50%; background:var(--orange); box-shadow:0 0 8px var(--orange); }
+  .response-label { font-family:'Orbitron',monospace; font-size:10px; letter-spacing:3px; color:var(--orange); }
+  #responseText { font-size:15px; line-height:1.7; color:rgba(255,255,255,0.85); letter-spacing:0.5px; }
+  #responseText.thinking { color:rgba(0,212,255,0.5); font-style:italic; }
+  .cursor { display:inline-block; width:2px; height:16px; background:var(--cyan); margin-left:2px; vertical-align:middle; animation:cursorBlink 0.8s step-end infinite; }
+  @keyframes cursorBlink { 0%,100%{opacity:1} 50%{opacity:0} }
+  #captureCanvas { display:none; }
+  .toast { position:fixed; bottom:24px; left:50%; transform:translateX(-50%) translateY(80px); background:rgba(0,212,255,0.15); border:1px solid var(--cyan); color:var(--cyan); padding:12px 24px; border-radius:8px; font-family:'Orbitron',monospace; font-size:11px; letter-spacing:2px; transition:transform 0.4s ease; z-index:100; white-space:nowrap; }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="logo">J.A.R.V.I.S</div>
+    <div class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</div>
+    <div class="status-bar"><div class="status-dot"></div><span>POWERED BY GEMINI AI — FREE</span></div>
+  </div>
+
+  <div class="steps-guide">
+    <b>🔑 FREE Gemini API Key নেওয়ার উপায়:</b><br>
+    1. <a href="https://aistudio.google.com" target="_blank">aistudio.google.com</a> এ যাও<br>
+    2. Google account দিয়ে login করো<br>
+    3. উপরে <b>"Get API Key"</b> বাটনে ক্লিক করো<br>
+    4. <b>"Create API key"</b> চাপো → Copy করো<br>
+    5. নিচে paste করো → <b>SAVE</b> চাপো ✅
+  </div>
+
+  <div class="api-section">
+    <div class="section-label">⬡ GEMINI API KEY (100% FREE)</div>
+    <div class="api-input-row">
+      <input type="password" id="apiKey" placeholder="Paste your Gemini API key here..." />
+      <button class="btn btn-primary" onclick="saveKey()">SAVE</button>
+    </div>
+  </div>
+
+  <div class="camera-section">
+    <div class="camera-frame">
+      <div class="corner-tr"></div>
+      <div class="corner-bl"></div>
+      <div class="camera-placeholder" id="cameraPlaceholder">
+        <div class="camera-icon">📷</div>
+        <p>CAMERA OFFLINE</p>
+      </div>
+      <video id="videoEl" autoplay playsinline class="hidden"></video>
+      <canvas id="captureCanvas"></canvas>
+      <div class="scan-overlay" id="scanOverlay"><div class="scan-line"></div></div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <button class="btn btn-large btn-primary" id="cameraBtn" onclick="toggleCamera()">📷 START CAMERA</button>
+    <button class="btn btn-large btn-orange" id="scanBtn" onclick="scanNow()" disabled>🔍 SCAN NOW</button>
+  </div>
+
+  <div class="command-section">
+    <div class="section-label">⬡ COMMAND INPUT</div>
+    <div class="command-row">
+      <input type="text" id="commandInput" placeholder="Command লিখো বা 🎤 চেপে বলো..." />
+      <button class="mic-btn" id="micBtn" onclick="toggleMic()">🎤</button>
+      <button class="btn btn-primary" onclick="sendCommand()">SEND</button>
+    </div>
+  </div>
+
+  <div class="response-section">
+    <div class="response-header">
+      <div class="ai-dot"></div>
+      <div class="response-label">J.A.R.V.I.S RESPONSE</div>
+    </div>
+    <div id="responseText" style="color:rgba(0,212,255,0.3);font-style:italic;">Awaiting your command, sir...</div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let stream = null;
+let apiKey = localStorage.getItem('jarvis_gemini_key') || '';
+let recognition = null;
+let isListening = false;
+let cameraActive = false;
+
+if (apiKey) { document.getElementById('apiKey').value = apiKey; showToast('API KEY LOADED ✓'); }
+
+function saveKey() {
+  const key = document.getElementById('apiKey').value.trim();
+  if (!key) { showToast('ENTER API KEY FIRST'); return; }
+  apiKey = key;
+  localStorage.setItem('jarvis_gemini_key', key);
+  showToast('API KEY SAVED ✓');
+}
+
+async function toggleCamera() {
+  if (cameraActive) stopCamera(); else await startCamera();
+}
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode: 'environment', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false
+    });
+    const video = document.getElementById('videoEl');
+    video.srcObject = stream;
+    video.classList.remove('hidden');
+    document.getElementById('cameraPlaceholder').classList.add('hidden');
+    document.getElementById('cameraBtn').textContent = '⏹ STOP CAMERA';
+    document.getElementById('scanBtn').disabled = false;
+    cameraActive = true;
+    showToast('CAMERA ONLINE ✓');
+  } catch(e) {
+    showToast('CAMERA ACCESS DENIED');
+    setResponse('Camera permission denied. Please allow camera access.', false);
+  }
+}
+
+function stopCamera() {
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  document.getElementById('videoEl').srcObject = null;
+  document.getElementById('videoEl').classList.add('hidden');
+  document.getElementById('cameraPlaceholder').classList.remove('hidden');
+  document.getElementById('cameraBtn').textContent = '📷 START CAMERA';
+  document.getElementById('scanBtn').disabled = true;
+  cameraActive = false;
+}
+
+function captureFrame() {
+  const video = document.getElementById('videoEl');
+  const canvas = document.getElementById('captureCanvas');
+  canvas.width = video.videoWidth || 640;
+  canvas.height = video.videoHeight || 480;
+  canvas.getContext('2d').drawImage(video, 0, 0);
+  return canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
+}
+
+async function scanNow() {
+  const command = document.getElementById('commandInput').value.trim() || 'Describe everything you see in this image in detail.';
+  await analyzeWithCamera(command);
+}
+
+async function sendCommand() {
+  const command = document.getElementById('commandInput').value.trim();
+  if (!command) { showToast('ENTER A COMMAND'); return; }
+  if (cameraActive) await analyzeWithCamera(command);
+  else await analyzeTextOnly(command);
+}
+
+async function analyzeWithCamera(command) {
+  if (!apiKey) { showToast('SET API KEY FIRST'); return; }
+  document.getElementById('scanOverlay').classList.add('active');
+  setResponse('Scanning... Analyzing visual data...', true);
+  const imageData = captureFrame();
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: "You are J.A.R.V.I.S, Tony Stark's personal AI assistant. Analyze camera feeds and answer questions intelligently. Be concise and slightly witty. Address the user as 'Sir'. Keep responses under 150 words unless asked for more." }] },
+        contents: [{ parts: [{ inline_data: { mime_type: 'image/jpeg', data: imageData } }, { text: command }] }]
+      })
+    });
+    const data = await res.json();
+    document.getElementById('scanOverlay').classList.remove('active');
+    if (data.candidates?.[0]) {
+      const text = data.candidates[0].content.parts[0].text;
+      typeResponse(text); speak(text);
+    } else {
+      setResponse('Error: ' + (data.error?.message || 'Check your API key.'), false);
+    }
+  } catch(e) {
+    document.getElementById('scanOverlay').classList.remove('active');
+    setResponse('Connection error. Check API key and internet.', false);
+  }
+  document.getElementById('commandInput').value = '';
+}
+
+async function analyzeTextOnly(command) {
+  if (!apiKey) { showToast('SET API KEY FIRST'); return; }
+  setResponse('Processing command...', true);
+  try {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: "You are J.A.R.V.I.S, Tony Stark's personal AI assistant. Be concise, intelligent, and slightly witty. Address the user as 'Sir'. Keep responses under 150 words." }] },
+        contents: [{ parts: [{ text: command }] }]
+      })
+    });
+    const data = await res.json();
+    if (data.candidates?.[0]) {
+      const text = data.candidates[0].content.parts[0].text;
+      typeResponse(text); speak(text);
+    } else {
+      setResponse('Error: ' + (data.error?.message || 'Something went wrong.'), false);
+    }
+  } catch(e) {
+    setResponse('Connection error. Please check your internet.', false);
+  }
+  document.getElementById('commandInput').value = '';
+}
+
+function setResponse(text, isThinking = false) {
+  const el = document.getElementById('responseText');
+  el.className = isThinking ? 'thinking' : '';
+  el.textContent = text;
+}
+
+function typeResponse(text) {
+  const el = document.getElementById('responseText');
+  el.className = ''; el.innerHTML = '';
+  let i = 0;
+  const cursor = document.createElement('span');
+  cursor.className = 'cursor';
+  el.appendChild(cursor);
+  const iv = setInterval(() => {
+    if (i < text.length) { el.insertBefore(document.createTextNode(text[i]), cursor); i++; }
+    else { clearInterval(iv); cursor.remove(); }
+  }, 18);
+}
+
+function speak(text) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 0.95; u.pitch = 0.85;
+  const voices = window.speechSynthesis.getVoices();
+  const preferred = voices.find(v => v.name.includes('Daniel') || v.name.includes('Google UK English Male'));
+  if (preferred) u.voice = preferred;
+  window.speechSynthesis.speak(u);
+}
+
+function toggleMic() {
+  if (!('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) { showToast('VOICE NOT SUPPORTED'); return; }
+  if (isListening) { recognition.stop(); return; }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'bn-BD';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.onstart = () => { isListening = true; document.getElementById('micBtn').classList.add('listening'); showToast('LISTENING...'); };
+  recognition.onresult = (e) => {
+    document.getElementById('commandInput').value = e.results[0][0].transcript;
+    isListening = false;
+    document.getElementById('micBtn').classList.remove('listening');
+    setTimeout(() => sendCommand(), 300);
+  };
+  recognition.onerror = () => { isListening = false; document.getElementById('micBtn').classList.remove('listening'); showToast('VOICE ERROR'); };
+  recognition.onend = () => { isListening = false; document.getElementById('micBtn').classList.remove('listening'); };
+  recognition.start();
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+document.getElementById('commandInput').addEventListener('keydown', e => { if (e.key === 'Enter') sendCommand(); });
+window.speechSynthesis?.getVoices();
+</script>
+</body>
+</html>
