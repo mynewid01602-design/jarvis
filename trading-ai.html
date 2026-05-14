@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Trading Analyst</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050810;
+  --card: #0d1117;
+  --border: #1a2332;
+  --green: #00e676;
+  --red: #ff1744;
+  --yellow: #ffd600;
+  --blue: #00b0ff;
+  --purple: #7c4dff;
+  --text: #e2e8f0;
+  --muted: #546e7a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Rajdhani', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Animated background */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(0,176,255,0.03) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 20%, rgba(124,77,255,0.03) 0%, transparent 60%);
+  pointer-events: none; z-index: 0;
+}
+
+.container { position:relative; z-index:1; max-width:480px; margin:0 auto; padding:16px; }
+
+/* Header */
+.header {
+  text-align: center; padding: 24px 0 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 20px;
+}
+.logo {
+  font-family: 'Orbitron', monospace;
+  font-size: 22px; font-weight: 900;
+  letter-spacing: 4px;
+  background: linear-gradient(135deg, var(--blue), var(--purple));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.tagline { font-family: 'Tiro Bangla', serif; font-size: 13px; color: var(--muted); margin-top: 6px; }
+.badge {
+  display: inline-block; margin-top: 8px;
+  padding: 3px 12px; border-radius: 20px; font-size: 11px;
+  background: rgba(0,230,118,0.1); color: var(--green);
+  border: 1px solid rgba(0,230,118,0.3);
+  font-family: 'Orbitron', monospace; letter-spacing: 2px;
+}
+
+/* API Key */
+.api-box {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 10px; padding: 14px; margin-bottom: 16px;
+}
+.box-label {
+  font-family: 'Orbitron', monospace; font-size: 9px;
+  letter-spacing: 3px; color: var(--muted); margin-bottom: 8px;
+}
+.input-row { display: flex; gap: 8px; }
+input[type="password"], input[type="text"] {
+  flex: 1; background: rgba(0,0,0,0.4);
+  border: 1px solid var(--border); border-radius: 6px;
+  padding: 10px 12px; color: var(--blue);
+  font-family: 'Rajdhani', sans-serif; font-size: 14px;
+  outline: none; transition: border-color 0.3s;
+}
+input:focus { border-color: var(--blue); }
+.btn {
+  background: transparent; border: 1px solid var(--blue);
+  color: var(--blue); font-family: 'Orbitron', monospace;
+  font-size: 9px; letter-spacing: 2px; padding: 10px 14px;
+  border-radius: 6px; cursor: pointer; transition: all 0.3s;
+  white-space: nowrap;
+}
+.btn:hover { background: rgba(0,176,255,0.1); }
+.btn:active { transform: scale(0.97); }
+
+/* Upload area */
+.upload-area {
+  background: var(--card); border: 2px dashed var(--border);
+  border-radius: 12px; padding: 30px 20px;
+  text-align: center; cursor: pointer;
+  transition: all 0.3s; margin-bottom: 16px;
+  position: relative; overflow: hidden;
+}
+.upload-area:hover { border-color: var(--blue); background: rgba(0,176,255,0.03); }
+.upload-area.has-image { border-style: solid; border-color: var(--blue); padding: 0; }
+.upload-icon { font-size: 40px; margin-bottom: 10px; opacity: 0.5; }
+.upload-text { font-family: 'Tiro Bangla', serif; font-size: 14px; color: var(--muted); }
+.upload-sub { font-size: 12px; color: #2d3748; margin-top: 4px; }
+#previewImg {
+  width: 100%; border-radius: 10px; display: none;
+  max-height: 300px; object-fit: contain;
+}
+#fileInput { display: none; }
+
+/* Analyze button */
+.analyze-btn {
+  width: 100%; padding: 16px;
+  background: linear-gradient(135deg, rgba(0,176,255,0.2), rgba(124,77,255,0.2));
+  border: 1px solid var(--blue); border-radius: 10px;
+  color: var(--blue); font-family: 'Orbitron', monospace;
+  font-size: 13px; letter-spacing: 3px; cursor: pointer;
+  transition: all 0.3s; margin-bottom: 16px;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.analyze-btn:hover { background: linear-gradient(135deg, rgba(0,176,255,0.3), rgba(124,77,255,0.3)); box-shadow: 0 0 20px rgba(0,176,255,0.2); }
+.analyze-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.analyze-btn.loading { animation: pulse 1.5s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.5} }
+
+/* Result area */
+.result-area {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; overflow: hidden; display: none;
+  margin-bottom: 20px;
+}
+.result-area.show { display: block; }
+
+.result-header {
+  padding: 12px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; gap: 8px;
+}
+.result-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); animation: blink 2s infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.3} }
+.result-title { font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 3px; color: var(--green); }
+
+/* Trend badge */
+.trend-section {
+  padding: 16px; border-bottom: 1px solid var(--border);
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.trend-badge {
+  padding: 8px 16px; border-radius: 8px;
+  font-family: 'Orbitron', monospace; font-size: 12px;
+  letter-spacing: 2px; font-weight: bold;
+}
+.trend-up { background: rgba(0,230,118,0.15); color: var(--green); border: 1px solid var(--green); }
+.trend-down { background: rgba(255,23,68,0.15); color: var(--red); border: 1px solid var(--red); }
+.trend-side { background: rgba(255,214,0,0.15); color: var(--yellow); border: 1px solid var(--yellow); }
+
+/* Analysis text */
+.analysis-body { padding: 16px; }
+.analysis-text {
+  font-family: 'Tiro Bangla', serif;
+  font-size: 14px; line-height: 1.9;
+  color: #94a3b8; white-space: pre-wrap;
+}
+
+/* Trade plan */
+.trade-plan {
+  margin: 12px 16px 16px;
+  background: rgba(0,0,0,0.3); border-radius: 8px; overflow: hidden;
+}
+.plan-row {
+  display: flex; justify-content: space-between;
+  padding: 10px 14px; border-bottom: 1px solid rgba(255,255,255,0.04);
+  font-size: 14px;
+}
+.plan-row:last-child { border-bottom: none; }
+.plan-label { color: var(--muted); font-size: 13px; }
+.plan-val { font-weight: bold; }
+.val-buy { color: var(--green); }
+.val-sell { color: var(--red); }
+.val-warn { color: var(--yellow); }
+.val-info { color: var(--blue); }
+
+/* Disclaimer */
+.disclaimer {
+  background: rgba(255,214,0,0.05); border: 1px solid rgba(255,214,0,0.2);
+  border-radius: 8px; padding: 12px 14px; margin-bottom: 20px;
+  font-family: 'Tiro Bangla', serif; font-size: 12px;
+  color: rgba(255,214,0,0.7); line-height: 1.7;
+}
+
+/* Toast */
+.toast {
+  position: fixed; bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: rgba(0,176,255,0.15); border: 1px solid var(--blue);
+  color: var(--blue); padding: 10px 20px; border-radius: 8px;
+  font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 2px;
+  transition: transform 0.4s; z-index: 100; white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); }
+
+/* Loading dots */
+.dots::after {
+  content: '...';
+  animation: dots 1.5s steps(4, end) infinite;
+}
+@keyframes dots {
+  0%,20%{content:'.'}
+  40%{content:'..'}
+  60%,100%{content:'...'}
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <div class="logo">TRADE AI</div>
+    <div class="tagline">AI-powered Chart Analyzer • বাংলায়</div>
+    <div class="badge">10Y EXPERIENCE SIMULATION</div>
+  </div>
+
+  <!-- API Key -->
+  <div class="api-box">
+    <div class="box-label">⬡ CLAUDE API KEY</div>
+    <div class="input-row">
+      <input type="password" id="apiKey" placeholder="sk-ant-api... paste করো" />
+      <button class="btn" onclick="saveKey()">SAVE</button>
+    </div>
+    <div style="margin-top:8px;font-size:11px;color:#2d4a5a;">
+      console.anthropic.com থেকে নতুন key নাও
+    </div>
+  </div>
+
+  <!-- Upload -->
+  <div class="upload-area" id="uploadArea" onclick="document.getElementById('fileInput').click()">
+    <div id="uploadPlaceholder">
+      <div class="upload-icon">📊</div>
+      <div class="upload-text">Chart এর Screenshot দাও</div>
+      <div class="upload-sub">Tap to select image</div>
+    </div>
+    <img id="previewImg" alt="Chart preview"/>
+    <input type="file" id="fileInput" accept="image/*" onchange="handleImage(event)"/>
+  </div>
+
+  <!-- Analyze button -->
+  <button class="analyze-btn" id="analyzeBtn" onclick="analyzeChart()" disabled>
+    <span>🤖</span>
+    <span id="btnText">CHART ANALYZE করো</span>
+  </button>
+
+  <!-- Result -->
+  <div class="result-area" id="resultArea">
+    <div class="result-header">
+      <div class="result-dot"></div>
+      <div class="result-title">AI ANALYSIS RESULT</div>
+    </div>
+    <div class="trend-section" id="trendSection"></div>
+    <div class="analysis-body">
+      <div class="analysis-text" id="analysisText"></div>
+    </div>
+    <div class="trade-plan" id="tradePlan"></div>
+  </div>
+
+  <div class="disclaimer">
+    ⚠️ এই AI analysis শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। Trading এ সবসময় নিজের বিচার ও Risk Management ব্যবহার করো। কোনো loss এর জন্য দায়ী নই।
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+let apiKey = localStorage.getItem('trade_ai_key') || '';
+let imageBase64 = '';
+
+if (apiKey) {
+  document.getElementById('apiKey').value = apiKey;
+}
+
+function saveKey() {
+  const k = document.getElementById('apiKey').value.trim();
+  if (!k) { showToast('API KEY দাও!'); return; }
+  apiKey = k;
+  localStorage.setItem('trade_ai_key', k);
+  showToast('KEY SAVED ✓');
+}
+
+function handleImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (ev) => {
+    imageBase64 = ev.target.result.split(',')[1];
+    const img = document.getElementById('previewImg');
+    img.src = ev.target.result;
+    img.style.display = 'block';
+    document.getElementById('uploadPlaceholder').style.display = 'none';
+    document.getElementById('uploadArea').classList.add('has-image');
+    document.getElementById('analyzeBtn').disabled = false;
+    showToast('IMAGE LOADED ✓');
+  };
+  reader.readAsDataURL(file);
+}
+
+async function analyzeChart() {
+  if (!apiKey) { showToast('API KEY দাও আগে!'); return; }
+  if (!imageBase64) { showToast('CHART IMAGE দাও!'); return; }
+
+  const btn = document.getElementById('analyzeBtn');
+  const btnText = document.getElementById('btnText');
+  btn.disabled = true;
+  btn.classList.add('loading');
+  btnText.innerHTML = 'ANALYZING<span class="dots"></span>';
+
+  const prompt = `তুমি একজন ১০ বছরের অভিজ্ঞ Forex trader এবং technical analyst। এই trading chart টি বিশ্লেষণ করো এবং সম্পূর্ণ বাংলায় উত্তর দাও।
+
+নিচের format এ উত্তর দাও:
+
+TREND: [UPTREND/DOWNTREND/SIDEWAYS]
+SIGNAL: [BUY/SELL/WAIT]
+CONFIDENCE: [HIGH/MEDIUM/LOW]
+
+বিশ্লেষণ:
+১. **Trend Analysis**: Market এখন কোন direction এ? Higher High/Lower Low দেখাচ্ছে?
+
+২. **Key Levels**: 
+- Support কোথায়?
+- Resistance কোথায়?
+
+৩. **Pattern Detection**:
+- কোনো Candlestick pattern আছে? (Hammer, Engulfing, Doji etc)
+- কোনো Chart pattern আছে? (H&S, Double Top/Bottom, Triangle etc)
+- FVG (Fair Value Gap) আছে?
+- Order Block আছে?
+
+৪. **Fibonacci**: গুরুত্বপূর্ণ Fibonacci level গুলো কোথায়?
+
+৫. **Market Structure**: Accumulation/Manipulation/Distribution কোন phase এ আছে?
+
+৬. **Trade Setup**:
+- Entry point কোথায়?
+- Stop Loss কোথায় রাখবে?
+- Take Profit কোথায়?
+- Risk:Reward ratio কত?
+
+৭. **সতর্কতা**: এই trade এ কী কী risk আছে?
+
+সহজ বাংলায় বোঝাও যাতে নতুন trader ও বুঝতে পারে।`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1500,
+        messages: [{
+          role: 'user',
+          content: [
+            { type: 'image', source: { type: 'base64', media_type: 'image/jpeg', data: imageBase64 } },
+            { type: 'text', text: prompt }
+          ]
+        }]
+      })
+    });
+
+    const data = await res.json();
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btnText.textContent = 'আবার ANALYZE করো';
+
+    if (data.content?.[0]) {
+      displayResult(data.content[0].text);
+    } else {
+      showToast('ERROR: ' + (data.error?.message || 'কিছু ঠিক হয়নি'));
+    }
+  } catch(e) {
+    btn.disabled = false;
+    btn.classList.remove('loading');
+    btnText.textContent = 'CHART ANALYZE করো';
+    showToast('CONNECTION ERROR!');
+  }
+}
+
+function displayResult(text) {
+  const resultArea = document.getElementById('resultArea');
+  resultArea.classList.add('show');
+
+  // Extract TREND and SIGNAL
+  const trendMatch = text.match(/TREND:\s*\[?(UPTREND|DOWNTREND|SIDEWAYS)\]?/i);
+  const signalMatch = text.match(/SIGNAL:\s*\[?(BUY|SELL|WAIT)\]?/i);
+  const confMatch = text.match(/CONFIDENCE:\s*\[?(HIGH|MEDIUM|LOW)\]?/i);
+
+  const trend = trendMatch ? trendMatch[1].toUpperCase() : 'UNKNOWN';
+  const signal = signalMatch ? signalMatch[1].toUpperCase() : 'WAIT';
+  const conf = confMatch ? confMatch[1].toUpperCase() : 'MEDIUM';
+
+  // Trend badges
+  let trendClass = trend === 'UPTREND' ? 'trend-up' : trend === 'DOWNTREND' ? 'trend-down' : 'trend-side';
+  let trendEmoji = trend === 'UPTREND' ? '📈' : trend === 'DOWNTREND' ? '📉' : '↔️';
+  let sigClass = signal === 'BUY' ? 'trend-up' : signal === 'SELL' ? 'trend-down' : 'trend-side';
+  let sigEmoji = signal === 'BUY' ? '✅' : signal === 'SELL' ? '🔴' : '⏳';
+  let confClass = conf === 'HIGH' ? 'trend-up' : conf === 'LOW' ? 'trend-down' : 'trend-side';
+
+  document.getElementById('trendSection').innerHTML = `
+    <div class="trend-badge ${trendClass}">${trendEmoji} ${trend}</div>
+    <div class="trend-badge ${sigClass}">${sigEmoji} ${signal}</div>
+    <div class="trend-badge ${confClass}">🎯 ${conf}</div>
+  `;
+
+  // Clean text — remove first 3 lines (TREND/SIGNAL/CONFIDENCE)
+  let cleanText = text
+    .replace(/TREND:\s*\[?.*?\]?\n?/i, '')
+    .replace(/SIGNAL:\s*\[?.*?\]?\n?/i, '')
+    .replace(/CONFIDENCE:\s*\[?.*?\]?\n?/i, '')
+    .replace(/\*\*/g, '')
+    .trim();
+
+  document.getElementById('analysisText').textContent = cleanText;
+
+  // Trade plan summary
+  const entryMatch = cleanText.match(/[Ee]ntry[^:]*:\s*([^\n]+)/);
+  const slMatch = cleanText.match(/[Ss]top\s*[Ll]oss[^:]*:\s*([^\n]+)/);
+  const tpMatch = cleanText.match(/[Tt]ake\s*[Pp]rofit[^:]*:\s*([^\n]+)/);
+  const rrMatch = cleanText.match(/[Rr]isk[^:]*[Rr]eward[^:]*:\s*([^\n]+)/);
+
+  let planHTML = '';
+  if (entryMatch) planHTML += `<div class="plan-row"><span class="plan-label">📍 Entry</span><span class="plan-val val-info">${entryMatch[1].trim()}</span></div>`;
+  if (slMatch) planHTML += `<div class="plan-row"><span class="plan-label">🛑 Stop Loss</span><span class="plan-val val-sell">${slMatch[1].trim()}</span></div>`;
+  if (tpMatch) planHTML += `<div class="plan-row"><span class="plan-label">🎯 Take Profit</span><span class="plan-val val-buy">${tpMatch[1].trim()}</span></div>`;
+  if (rrMatch) planHTML += `<div class="plan-row"><span class="plan-label">⚖️ R:R Ratio</span><span class="plan-val val-warn">${rrMatch[1].trim()}</span></div>`;
+
+  document.getElementById('tradePlan').innerHTML = planHTML;
+
+  // Scroll to result
+  document.getElementById('resultArea').scrollIntoView({ behavior: 'smooth' });
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+</script>
+</body>
+</html>
