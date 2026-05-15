@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forex Master Book — বাংলা</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Orbitron:wght@400;700;900&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #050810; --card: #0d1117; --border: #1a2332;
+  --green: #00e676; --red: #ff1744; --yellow: #ffd600;
+  --blue: #00b0ff; --purple: #7c4dff; --orange: #ff6d00;
+  --text: #e2e8f0; --muted: #546e7a;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:var(--bg); color:var(--text); font-family:'Rajdhani',sans-serif; min-height:100vh; }
+
+/* Header */
+.book-header {
+  background: linear-gradient(135deg, #0a0e1a 0%, #0d1f35 50%, #0a0e1a 100%);
+  border-bottom: 2px solid var(--blue);
+  padding: 30px 16px 24px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+.book-header::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center, rgba(0,176,255,0.05) 0%, transparent 70%);
+}
+.book-title { font-family:'Orbitron',monospace; font-size:20px; font-weight:900; letter-spacing:3px; color:var(--blue); position:relative; }
+.book-subtitle { font-family:'Tiro Bangla',serif; font-size:14px; color:var(--muted); margin-top:6px; position:relative; }
+.book-badge {
+  display:inline-block; margin-top:10px; padding:4px 16px; border-radius:20px;
+  font-size:11px; background:rgba(0,230,118,0.1); color:var(--green);
+  border:1px solid rgba(0,230,118,0.3); font-family:'Orbitron',monospace;
+  letter-spacing:2px; position:relative;
+}
+
+/* Navigation */
+.nav-tabs {
+  display:flex; overflow-x:auto; background:#0a0e1a;
+  border-bottom:1px solid var(--border); position:sticky; top:0; z-index:100;
+}
+.nav-tabs::-webkit-scrollbar { height:3px; }
+.nav-tabs::-webkit-scrollbar-thumb { background:var(--blue); }
+.nav-tab {
+  flex-shrink:0; padding:14px 18px; font-size:12px; color:var(--muted);
+  cursor:pointer; border-bottom:3px solid transparent; transition:all 0.3s;
+  white-space:nowrap; font-family:'Tiro Bangla',serif;
+}
+.nav-tab.active { color:var(--blue); border-bottom-color:var(--blue); background:rgba(0,176,255,0.05); }
+
+/* Sections */
+.section { display:none; padding:16px; max-width:600px; margin:0 auto; }
+.section.active { display:block; }
+
+/* Chapter header */
+.chapter-header {
+  background: linear-gradient(135deg, rgba(0,176,255,0.1), rgba(124,77,255,0.1));
+  border: 1px solid var(--border); border-left: 4px solid var(--blue);
+  border-radius: 10px; padding: 16px; margin-bottom: 20px;
+}
+.chapter-num { font-family:'Orbitron',monospace; font-size:10px; letter-spacing:3px; color:var(--muted); }
+.chapter-title { font-family:'Tiro Bangla',serif; font-size:18px; color:var(--blue); margin-top:4px; }
+.chapter-desc { font-family:'Tiro Bangla',serif; font-size:13px; color:var(--muted); margin-top:6px; line-height:1.7; }
+
+/* Pattern card */
+.pattern-card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; margin-bottom: 20px; overflow: hidden;
+}
+.pattern-header {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 16px; border-bottom:1px solid var(--border);
+}
+.pattern-name { font-family:'Orbitron',monospace; font-size:12px; color:var(--text); }
+.signal-badge { padding:4px 12px; border-radius:20px; font-size:11px; font-weight:bold; font-family:'Orbitron',monospace; }
+.bullish { background:rgba(0,230,118,0.15); color:var(--green); border:1px solid var(--green); }
+.bearish { background:rgba(255,23,68,0.15); color:var(--red); border:1px solid var(--red); }
+.neutral { background:rgba(255,214,0,0.15); color:var(--yellow); border:1px solid var(--yellow); }
+
+.chart-area { background:#070b14; padding:20px; display:flex; justify-content:center; align-items:center; border-bottom:1px solid var(--border); min-height:140px; }
+.pattern-body { padding:16px; }
+.pattern-desc { font-family:'Tiro Bangla',serif; font-size:14px; line-height:1.9; color:#94a3b8; margin-bottom:12px; }
+.pattern-desc strong { color:var(--text); }
+
+.trade-info { background:rgba(0,0,0,0.3); border-radius:8px; overflow:hidden; }
+.trade-row { display:flex; justify-content:space-between; padding:9px 14px; border-bottom:1px solid rgba(255,255,255,0.04); font-size:13px; }
+.trade-row:last-child { border-bottom:none; }
+.trade-label { color:var(--muted); }
+.trade-val { font-weight:bold; }
+.v-buy { color:var(--green); }
+.v-sell { color:var(--red); }
+.v-warn { color:var(--yellow); }
+.v-info { color:var(--blue); }
+
+/* Section divider */
+.divider { font-family:'Orbitron',monospace; font-size:9px; letter-spacing:3px; color:var(--muted); padding:8px 0 16px; border-bottom:1px solid var(--border); margin-bottom:20px; }
+
+/* Info box */
+.info-box {
+  border-radius:10px; padding:14px 16px; margin-bottom:16px;
+  font-family:'Tiro Bangla',serif; font-size:13px; line-height:1.8;
+}
+.info-blue { background:rgba(0,176,255,0.08); border:1px solid rgba(0,176,255,0.2); color:rgba(0,176,255,0.9); }
+.info-green { background:rgba(0,230,118,0.08); border:1px solid rgba(0,230,118,0.2); color:rgba(0,230,118,0.9); }
+.info-red { background:rgba(255,23,68,0.08); border:1px solid rgba(255,23,68,0.2); color:rgba(255,23,68,0.9); }
+.info-yellow { background:rgba(255,214,0,0.08); border:1px solid rgba(255,214,0,0.2); color:rgba(255,214,0,0.9); }
+
+/* Big heading */
+.section-heading { font-family:'Tiro Bangla',serif; font-size:16px; color:var(--yellow); margin:20px 0 12px; font-weight:bold; }
+
+/* List */
+.fancy-list { list-style:none; padding:0; }
+.fancy-list li { padding:8px 0 8px 20px; position:relative; font-family:'Tiro Bangla',serif; font-size:14px; color:#94a3b8; line-height:1.7; border-bottom:1px solid rgba(255,255,255,0.04); }
+.fancy-list li::before { content:'▸'; position:absolute; left:0; color:var(--blue); }
+.fancy-list li strong { color:var(--text); }
+</style>
+</head>
+<body>
+
+<div class="book-header">
+  <div class="book-title">📚 FOREX MASTER BOOK</div>
+  <div class="book-subtitle">Beginner থেকে Professional Trader — সম্পূর্ণ বাংলায়</div>
+  <div class="book-badge">A TO Z COMPLETE GUIDE</div>
+</div>
+
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="show('basics')">📖 Basics</div>
+  <div class="nav-tab" onclick="show('candle1')">🕯️ Candle-1</div>
+  <div class="nav-tab" onclick="show('candle2')">🕯️ Candle-2</div>
+  <div class="nav-tab" onclick="show('candle3')">🕯️ Candle-3</div>
+  <div class="nav-tab" onclick="show('chart1')">📊 Chart-1</div>
+  <div class="nav-tab" onclick="show('chart2')">📊 Chart-2</div>
+  <div class="nav-tab" onclick="show('smc')">🧠 SMC</div>
+  <div class="nav-tab" onclick="show('fib')">📐 Fibonacci</div>
+  <div class="nav-tab" onclick="show('risk')">💰 Risk</div>
+  <div class="nav-tab" onclick="show('setup')">⚡ Setup</div>
+</div>
+
+<!-- ========== BASICS ========== -->
+<div class="section active" id="basics">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 01</div>
+    <div class="chapter-title">Forex Trading এর মূল ভিত্তি</div>
+    <div class="chapter-desc">একদম শুরু থেকে — Forex কী, কীভাবে কাজ করে, কী কী জানতে হবে।</div>
+  </div>
+
+  <div class="section-heading">🌍 Forex কী?</div>
+  <div class="info-box info-blue">
+    Forex মানে Foreign Exchange। এটা বিশ্বের সবচেয়ে বড় financial market। প্রতিদিন $7.5 Trillion এর বেশি লেনদেন হয়। এখানে একটি দেশের মুদ্রার বিপরীতে অন্য দেশের মুদ্রা কেনাবেচা করা হয়।
+  </div>
+
+  <div class="section-heading">📌 গুরুত্বপূর্ণ Terminology</div>
+  <div class="pattern-card">
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Pip</span><span class="trade-val v-info">দামের সবচেয়ে ছোট পরিবর্তন (0.0001)</span></div>
+        <div class="trade-row"><span class="trade-label">Lot Size</span><span class="trade-val v-info">Standard=100,000 | Mini=10,000 | Micro=1,000</span></div>
+        <div class="trade-row"><span class="trade-label">Spread</span><span class="trade-val v-info">Buy ও Sell দামের পার্থক্য — Broker এর fee</span></div>
+        <div class="trade-row"><span class="trade-label">Leverage</span><span class="trade-val v-warn">ছোট টাকায় বড় trade — দুই দিকেই কাজ করে!</span></div>
+        <div class="trade-row"><span class="trade-label">Margin</span><span class="trade-val v-info">Trade নিতে account এ রাখতে হয় এই পরিমাণ</span></div>
+        <div class="trade-row"><span class="trade-label">Swap</span><span class="trade-val v-info">রাত পার হলে charge বা credit হয়</span></div>
+        <div class="trade-row"><span class="trade-label">Bull Market</span><span class="trade-val v-buy">দাম উপরে যাচ্ছে — Uptrend</span></div>
+        <div class="trade-row"><span class="trade-label">Bear Market</span><span class="trade-val v-sell">দাম নিচে যাচ্ছে — Downtrend</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading">📊 Major Currency Pairs</div>
+  <div class="pattern-card">
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">EURUSD</span><span class="trade-val v-info">সবচেয়ে বেশি trade হয়</span></div>
+        <div class="trade-row"><span class="trade-label">GBPUSD</span><span class="trade-val v-info">বেশি volatile — সুযোগ বেশি</span></div>
+        <div class="trade-row"><span class="trade-label">USDJPY</span><span class="trade-val v-info">Asian session এ ভালো</span></div>
+        <div class="trade-row"><span class="trade-label">USDCHF</span><span class="trade-val v-info">Safe haven currency</span></div>
+        <div class="trade-row"><span class="trade-label">AUDUSD</span><span class="trade-val v-info">Commodity currency</span></div>
+        <div class="trade-row"><span class="trade-label">XAUUSD</span><span class="trade-val v-warn">Gold — অনেক popular</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading">🕐 Trading Sessions (Bangladesh Time)</div>
+  <div class="pattern-card">
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Sydney</span><span class="trade-val v-info">ভোর ৫টা — সকাল ১৪টা</span></div>
+        <div class="trade-row"><span class="trade-label">Tokyo/Asian</span><span class="trade-val v-info">সকাল ৭টা — বিকেল ৪টা</span></div>
+        <div class="trade-row"><span class="trade-label">London ⭐</span><span class="trade-val v-buy">দুপুর ১টা — রাত ১০টা</span></div>
+        <div class="trade-row"><span class="trade-label">New York ⭐</span><span class="trade-val v-buy">সন্ধ্যা ৬টা — রাত ৩টা</span></div>
+        <div class="trade-row"><span class="trade-label">Best Time 🔥</span><span class="trade-val v-warn">সন্ধ্যা ৬টা — রাত ১০টা (Overlap)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-heading">📈 Trend কী?</div>
+  <div class="pattern-card">
+    <div class="chart-area">
+      <svg width="300" height="130" viewBox="0 0 300 130">
+        <!-- Uptrend -->
+        <polyline points="10,110 40,85 70,90 100,60 130,65 160,35 190,40" fill="none" stroke="#00e676" stroke-width="2.5"/>
+        <text x="10" y="125" fill="#00e676" font-size="10">UPTREND (HH+HL)</text>
+        <!-- Downtrend -->
+        <polyline points="200,30 225,55 240,45 260,70 275,60 295,85" fill="none" stroke="#ff1744" stroke-width="2.5"/>
+        <text x="200" y="125" fill="#ff1744" font-size="10">DOWNTREND</text>
+        <!-- HH HL labels -->
+        <text x="95" y="55" fill="#00e676" font-size="8">HH</text>
+        <text x="125" y="62" fill="#00e676" font-size="8">HL</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <ul class="fancy-list">
+        <li><strong>Uptrend:</strong> Higher High (HH) এবং Higher Low (HL) — দাম ক্রমশ উপরে যাচ্ছে</li>
+        <li><strong>Downtrend:</strong> Lower High (LH) এবং Lower Low (LL) — দাম ক্রমশ নিচে যাচ্ছে</li>
+        <li><strong>Sideways:</strong> দাম একটি range এ আটকে আছে — Buy বা Sell নিশ্চিত না</li>
+        <li><strong>Golden Rule:</strong> সবসময় Trend এর দিকে trade নাও — Counter-trend এ risk বেশি</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CANDLE 1 ========== -->
+<div class="section" id="candle1">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 02</div>
+    <div class="chapter-title">Candlestick Patterns — Part 1</div>
+    <div class="chapter-desc">Single Candle Patterns — একটি candle দিয়েই যে signals পাওয়া যায়।</div>
+  </div>
+
+  <div class="info-box info-blue">
+    💡 একটি Candlestick এর ৪টি অংশ: Open, Close, High, Low। সবুজ candle = দাম উঠেছে। লাল candle = দাম নেমেছে।
+  </div>
+
+  <!-- Doji -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">1. DOJI</span>
+      <span class="signal-badge neutral">⚠️ REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="10" y="15" fill="#546e7a" font-size="10">Standard Doji</text>
+        <line x1="50" y1="15" x2="50" y2="115" stroke="#ffd600" stroke-width="2"/>
+        <rect x="40" y="62" width="20" height="6" fill="#ffd600" rx="1"/>
+        <text x="35" y="128" fill="#ffd600" font-size="9">Standard</text>
+
+        <text x="90" y="15" fill="#546e7a" font-size="10">Long-legged</text>
+        <line x1="120" y1="10" x2="120" y2="120" stroke="#ffd600" stroke-width="2"/>
+        <rect x="110" y="62" width="20" height="6" fill="#ffd600" rx="1"/>
+        <text x="105" y="128" fill="#ffd600" font-size="9">Long-legged</text>
+
+        <text x="170" y="15" fill="#546e7a" font-size="10">Dragonfly</text>
+        <line x1="200" y1="55" x2="200" y2="115" stroke="#00e676" stroke-width="2"/>
+        <rect x="190" y="45" width="20" height="12" fill="#00e676" rx="1"/>
+        <line x1="200" y1="45" x2="200" y2="40" stroke="#00e676" stroke-width="2"/>
+        <text x="188" y="128" fill="#00e676" font-size="9">Dragonfly</text>
+
+        <text x="230" y="15" fill="#546e7a" font-size="10">Gravestone</text>
+        <line x1="255" y1="20" x2="255" y2="80" stroke="#ff1744" stroke-width="2"/>
+        <rect x="245" y="78" width="20" height="12" fill="#ff1744" rx="1"/>
+        <line x1="255" y1="90" x2="255" y2="95" stroke="#ff1744" stroke-width="2"/>
+        <text x="243" y="128" fill="#ff1744" font-size="9">Gravestone</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Doji</strong> হলো এমন candle যেখানে Open এবং Close প্রায় একই। মানে market এ <strong>সিদ্ধান্তহীনতা</strong> চলছে — Buyer ও Seller সমান শক্তিশালী।<br><br>
+        <strong>Dragonfly Doji</strong> — নিচে লম্বা shadow, Downtrend এ দেখলে BUY সংকেত।<br>
+        <strong>Gravestone Doji</strong> — উপরে লম্বা shadow, Uptrend এ দেখলে SELL সংকেত।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Signal</span><span class="trade-val v-warn">Trend Reversal সম্ভব</span></div>
+        <div class="trade-row"><span class="trade-label">Confirmation</span><span class="trade-val v-info">পরের candle দেখে নিশ্চিত করো</span></div>
+        <div class="trade-row"><span class="trade-label">Best Use</span><span class="trade-val v-info">Support/Resistance এ দেখলে শক্তিশালী</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Doji এর High বা Low এর বাইরে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hammer & Hanging Man -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">2. HAMMER & HANGING MAN</span>
+      <span class="signal-badge neutral">↕️ DEPENDS</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="30" y="12" fill="#00e676" font-size="10">HAMMER (Bullish)</text>
+        <line x1="70" y1="30" x2="70" y2="100" stroke="#00e676" stroke-width="2"/>
+        <rect x="58" y="18" width="24" height="28" fill="#00e676" rx="2"/>
+        <line x1="70" y1="18" x2="70" y2="12" stroke="#00e676" stroke-width="2"/>
+        <text x="52" y="118" fill="#00e676" font-size="9">Downtrend এ</text>
+        <text x="52" y="128" fill="#00e676" font-size="9">= BUY Signal</text>
+
+        <text x="155" y="12" fill="#ff1744" font-size="10">HANGING MAN (Bearish)</text>
+        <line x1="210" y1="30" x2="210" y2="100" stroke="#ff1744" stroke-width="2"/>
+        <rect x="198" y="18" width="24" height="28" fill="#ff1744" rx="2"/>
+        <line x1="210" y1="18" x2="210" y2="12" stroke="#ff1744" stroke-width="2"/>
+        <text x="192" y="118" fill="#ff1744" font-size="9">Uptrend এ</text>
+        <text x="192" y="128" fill="#ff1744" font-size="9">= SELL Signal</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        এই দুটো দেখতে একই কিন্তু context আলাদা। Body ছোট, নিচের shadow body এর কমপক্ষে ২ গুণ লম্বা।<br><br>
+        <strong>Hammer:</strong> Downtrend এর শেষে — Seller রা দাম নামিয়েছিল কিন্তু Buyer রা ফিরিয়ে দিয়েছে।<br>
+        <strong>Hanging Man:</strong> Uptrend এর শেষে — উপরে উঠেছিল কিন্তু Seller রা নামিয়ে দিয়েছে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Hammer Entry</span><span class="trade-val v-buy">পরের candle open এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Hanging Man Entry</span><span class="trade-val v-sell">পরের candle open এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-warn">Candle এর Low/High এর বাইরে</span></div>
+        <div class="trade-row"><span class="trade-label">Power বাড়ে</span><span class="trade-val v-info">Support/Resistance এ হলে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shooting Star & Inverted Hammer -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">3. SHOOTING STAR & INVERTED HAMMER</span>
+      <span class="signal-badge neutral">↕️ DEPENDS</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="20" y="12" fill="#ff1744" font-size="10">SHOOTING STAR</text>
+        <line x1="70" y1="10" x2="70" y2="82" stroke="#ff1744" stroke-width="2"/>
+        <rect x="58" y="82" width="24" height="28" fill="#ff1744" rx="2"/>
+        <line x1="70" y1="110" x2="70" y2="116" stroke="#ff1744" stroke-width="2"/>
+        <text x="45" y="128" fill="#ff1744" font-size="9">Uptrend = SELL</text>
+
+        <text x="155" y="12" fill="#00e676" font-size="10">INVERTED HAMMER</text>
+        <line x1="210" y1="10" x2="210" y2="82" stroke="#00e676" stroke-width="2"/>
+        <rect x="198" y="82" width="24" height="28" fill="#00e676" rx="2"/>
+        <line x1="210" y1="110" x2="210" y2="116" stroke="#00e676" stroke-width="2"/>
+        <text x="180" y="128" fill="#00e676" font-size="9">Downtrend = BUY</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        উপরে লম্বা shadow, নিচে ছোট body।<br><br>
+        <strong>Shooting Star:</strong> Uptrend এর শেষে — Buyer রা উপরে নিয়েছিল কিন্তু Seller রা ফিরিয়ে দিয়েছে। SELL সংকেত।<br>
+        <strong>Inverted Hammer:</strong> Downtrend এর শেষে — নিচে নামছিল কিন্তু একটু উপরে গেছে। Reversal আসতে পারে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Shooting Star</span><span class="trade-val v-sell">Uptrend এর Resistance এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Inverted Hammer</span><span class="trade-val v-buy">Confirmation দরকার — পরের candle দেখো</span></div>
+        <div class="trade-row"><span class="trade-label">Shadow Rule</span><span class="trade-val v-info">Shadow কমপক্ষে Body এর ২ গুণ হতে হবে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marubozu -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">4. MARUBOZU</span>
+      <span class="signal-badge neutral">💪 STRONG MOVE</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="45" y="12" fill="#00e676" font-size="10">Bullish Marubozu</text>
+        <rect x="55" y="20" width="30" height="95" fill="#00e676" rx="2"/>
+        <text x="42" y="128" fill="#00e676" font-size="9">No shadows!</text>
+
+        <text x="170" y="12" fill="#ff1744" font-size="10">Bearish Marubozu</text>
+        <rect x="180" y="20" width="30" height="95" fill="#ff1744" rx="2"/>
+        <text x="167" y="128" fill="#ff1744" font-size="9">No shadows!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Marubozu</strong> হলো shadow ছাড়া বড় candle। Open থেকে Close পর্যন্ত একটানা movement। এটা দেখায় এক পক্ষ (Buyer বা Seller) সম্পূর্ণ নিয়ন্ত্রণে আছে।<br><br>
+        <strong>Bullish Marubozu</strong> = শক্তিশালী Buy pressure।<br>
+        <strong>Bearish Marubozu</strong> = শক্তিশালী Sell pressure।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Signal</span><span class="trade-val v-warn">Trend continuation বা শুরুর সংকেত</span></div>
+        <div class="trade-row"><span class="trade-label">Bullish Marubozu</span><span class="trade-val v-buy">Breakout এ BUY — trend follow করো</span></div>
+        <div class="trade-row"><span class="trade-label">Bearish Marubozu</span><span class="trade-val v-sell">Breakdown এ SELL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Spinning Top -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">5. SPINNING TOP</span>
+      <span class="signal-badge neutral">⚠️ INDECISION</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <line x1="100" y1="15" x2="100" y2="115" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="87" y="50" width="26" height="30" fill="#00e676" rx="2"/>
+        <text x="78" y="128" fill="#00e676" font-size="9">Bullish Spinning</text>
+
+        <line x1="200" y1="15" x2="200" y2="115" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="187" y="50" width="26" height="30" fill="#ff1744" rx="2"/>
+        <text x="178" y="128" fill="#ff1744" font-size="9">Bearish Spinning</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Spinning Top</strong> এ দুইদিকেই প্রায় সমান shadow থাকে এবং body ছোট। এটা Doji এর মতোই — market অনিশ্চিত।<br><br>
+        Trend এর মাঝে দেখলে <strong>pause বা reversal</strong> আসতে পারে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Signal</span><span class="trade-val v-warn">একা এই candle দিয়ে trade নাও না</span></div>
+        <div class="trade-row"><span class="trade-label">Best Use</span><span class="trade-val v-info">পরের candle দেখে confirmation নাও</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CANDLE 2 ========== -->
+<div class="section" id="candle2">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 03</div>
+    <div class="chapter-title">Candlestick Patterns — Part 2</div>
+    <div class="chapter-desc">Two & Three Candle Patterns — একাধিক candle মিলে তৈরি শক্তিশালী signals।</div>
+  </div>
+
+  <!-- Engulfing -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">6. BULLISH ENGULFING</span>
+      <span class="signal-badge bullish">📈 BULLISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="200" height="130" viewBox="0 0 200 130">
+        <line x1="70" y1="30" x2="70" y2="90" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="58" y="40" width="24" height="38" fill="#ff1744" rx="2"/>
+        <line x1="120" y1="18" x2="120" y2="108" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="106" y="25" width="28" height="55" fill="#00e676" rx="2"/>
+        <text x="60" y="125" fill="#546e7a" font-size="10">Small Red → Big Green</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        একটি ছোট লাল candle এর পরে একটি বড় সবুজ candle যেটা আগেরটাকে সম্পূর্ণ ঢেকে ফেলে। Downtrend এর শেষে দেখা দেয়।<br><br>
+        মানে — Seller রা হারছে, Buyer রা জিতছে। <strong>শক্তিশালী BUY সংকেত!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">Green candle close এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Green candle এর Low এর নিচে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-buy">নিকটতম Resistance</span></div>
+        <div class="trade-row"><span class="trade-label">Power</span><span class="trade-val v-warn">Support এ হলে আরো শক্তিশালী</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">7. BEARISH ENGULFING</span>
+      <span class="signal-badge bearish">📉 BEARISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="200" height="130" viewBox="0 0 200 130">
+        <line x1="70" y1="30" x2="70" y2="90" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="58" y="40" width="24" height="38" fill="#00e676" rx="2"/>
+        <line x1="120" y1="18" x2="120" y2="108" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="106" y="25" width="28" height="55" fill="#ff1744" rx="2"/>
+        <text x="60" y="125" fill="#546e7a" font-size="10">Small Green → Big Red</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        Bullish Engulfing এর উল্টো। ছোট সবুজ candle এর পরে বড় লাল candle। Uptrend এর শেষে দেখা দেয়।<br><br>
+        মানে — Buyer রা হারছে, Seller রা জিতছে। <strong>শক্তিশালী SELL সংকেত!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-sell">Red candle close এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-buy">Red candle এর High এর উপরে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-sell">নিকটতম Support</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Morning Star -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">8. MORNING STAR</span>
+      <span class="signal-badge bullish">📈 BULLISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="240" height="130" viewBox="0 0 240 130">
+        <rect x="30" y="25" width="28" height="50" fill="#ff1744" rx="2"/>
+        <line x1="44" y1="20" x2="44" y2="80" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="88" y="75" width="20" height="10" fill="#ffd600" rx="1"/>
+        <line x1="98" y1="65" x2="98" y2="90" stroke="#ffd600" stroke-width="1.5"/>
+        <rect x="140" y="35" width="28" height="45" fill="#00e676" rx="2"/>
+        <line x1="154" y1="28" x2="154" y2="85" stroke="#00e676" stroke-width="1.5"/>
+        <text x="30" y="118" fill="#546e7a" font-size="9">Big Red</text>
+        <text x="83" y="118" fill="#ffd600" font-size="9">Small Doji</text>
+        <text x="138" y="118" fill="#00e676" font-size="9">Big Green</text>
+        <text x="60" y="130" fill="#546e7a" font-size="9">Downtrend শেষের সবচেয়ে শক্তিশালী সংকেত!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        ৩টি candle মিলে তৈরি। ১) বড় লাল candle, ২) ছোট Doji নিচে, ৩) বড় সবুজ candle।<br><br>
+        "সকালের তারা উঠেছে" — মানে অন্ধকার শেষ, আলো আসছে। Downtrend শেষে দেখলে <strong>শক্তিশালী BUY!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">৩য় candle close এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Doji এর Low এর নিচে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-buy">আগের High পর্যন্ত</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐ Very High</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Evening Star -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">9. EVENING STAR</span>
+      <span class="signal-badge bearish">📉 BEARISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="240" height="130" viewBox="0 0 240 130">
+        <rect x="30" y="45" width="28" height="50" fill="#00e676" rx="2"/>
+        <line x1="44" y1="38" x2="44" y2="100" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="88" y="28" width="20" height="10" fill="#ffd600" rx="1"/>
+        <line x1="98" y1="20" x2="98" y2="43" stroke="#ffd600" stroke-width="1.5"/>
+        <rect x="140" y="42" width="28" height="48" fill="#ff1744" rx="2"/>
+        <line x1="154" y1="35" x2="154" y2="95" stroke="#ff1744" stroke-width="1.5"/>
+        <text x="30" y="118" fill="#546e7a" font-size="9">Big Green</text>
+        <text x="83" y="118" fill="#ffd600" font-size="9">Small Doji</text>
+        <text x="140" y="118" fill="#ff1744" font-size="9">Big Red</text>
+        <text x="65" y="130" fill="#546e7a" font-size="9">Uptrend শেষের সবচেয়ে শক্তিশালী সংকেত!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        Morning Star এর উল্টো। ১) বড় সবুজ, ২) ছোট Doji উপরে, ৩) বড় লাল candle।<br><br>
+        "সন্ধ্যার তারা উঠেছে" — মানে আলো শেষ, অন্ধকার আসছে। Uptrend শেষে <strong>শক্তিশালী SELL!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-sell">৩য় candle close এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-buy">Doji এর High এর উপরে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-sell">আগের Low পর্যন্ত</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐ Very High</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tweezer -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">10. TWEEZER TOP & BOTTOM</span>
+      <span class="signal-badge neutral">↕️ REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <!-- Tweezer Top -->
+        <text x="30" y="12" fill="#ff1744" font-size="9">Tweezer Top (Bearish)</text>
+        <line x1="60" y1="20" x2="60" y2="80" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="50" y="30" width="20" height="35" fill="#00e676" rx="2"/>
+        <line x1="90" y1="20" x2="90" y2="80" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="80" y="30" width="20" height="35" fill="#ff1744" rx="2"/>
+        <line x1="50" y1="20" x2="110" y2="20" stroke="#ff1744" stroke-width="1" stroke-dasharray="3"/>
+
+        <!-- Tweezer Bottom -->
+        <text x="155" y="12" fill="#00e676" font-size="9">Tweezer Bottom (Bullish)</text>
+        <line x1="185" y1="25" x2="185" y2="90" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="175" y="25" width="20" height="35" fill="#ff1744" rx="2"/>
+        <line x1="215" y1="25" x2="215" y2="90" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="205" y="25" width="20" height="35" fill="#00e676" rx="2"/>
+        <line x1="175" y1="90" x2="235" y2="90" stroke="#00e676" stroke-width="1" stroke-dasharray="3"/>
+
+        <text x="50" y="115" fill="#546e7a" font-size="9">Same High</text>
+        <text x="180" y="115" fill="#546e7a" font-size="9">Same Low</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        দুটো candle এর High বা Low একই জায়গায়।<br><br>
+        <strong>Tweezer Top:</strong> Uptrend এ — দুইবার একই High ছুঁয়ে নামছে। SELL সংকেত।<br>
+        <strong>Tweezer Bottom:</strong> Downtrend এ — দুইবার একই Low ছুঁয়ে উঠছে। BUY সংকেত।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Top Entry</span><span class="trade-val v-sell">২য় candle close এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Bottom Entry</span><span class="trade-val v-buy">২য় candle close এ BUY</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CANDLE 3 ========== -->
+<div class="section" id="candle3">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 04</div>
+    <div class="chapter-title">Candlestick Patterns — Part 3</div>
+    <div class="chapter-desc">Advanced Patterns — Pin Bar, Inside Bar, Harami এবং আরো।</div>
+  </div>
+
+  <!-- Pin Bar -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">11. PIN BAR (Pinocchio Bar)</span>
+      <span class="signal-badge neutral">💥 POWER REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="30" y="12" fill="#00e676" font-size="9">Bullish Pin Bar</text>
+        <line x1="70" y1="10" x2="70" y2="100" stroke="#00e676" stroke-width="2"/>
+        <rect x="58" y="75" width="24" height="20" fill="#00e676" rx="2"/>
+        <line x1="70" y1="95" x2="70" y2="100" stroke="#00e676" stroke-width="2"/>
+        <text x="48" y="118" fill="#00e676" font-size="8">Support এ = BUY</text>
+
+        <text x="160" y="12" fill="#ff1744" font-size="9">Bearish Pin Bar</text>
+        <line x1="200" y1="10" x2="200" y2="100" stroke="#ff1744" stroke-width="2"/>
+        <rect x="188" y="35" width="24" height="20" fill="#ff1744" rx="2"/>
+        <line x1="200" y1="35" x2="200" y2="30" stroke="#ff1744" stroke-width="2"/>
+        <text x="175" y="118" fill="#ff1744" font-size="8">Resistance এ = SELL</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Pin Bar</strong> হলো সবচেয়ে শক্তিশালী reversal candle। লম্বা shadow (nose) একদিকে থাকে, body ছোট থাকে অন্যদিকে।<br><br>
+        এটা দেখায় দাম একদিকে গিয়েছিল কিন্তু <strong>forcefully reject</strong> হয়েছে। Support এ Bullish Pin Bar এবং Resistance এ Bearish Pin Bar — এটাই সেরা setup!
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Rule</span><span class="trade-val v-info">Shadow কমপক্ষে Body এর ৩ গুণ</span></div>
+        <div class="trade-row"><span class="trade-label">Best Location</span><span class="trade-val v-warn">Key Support/Resistance এ</span></div>
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">পরের candle open এ</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Pin Bar এর tip এর বাইরে</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐ সেরা pattern!</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inside Bar -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">12. INSIDE BAR</span>
+      <span class="signal-badge neutral">⏸️ CONTINUATION</span>
+    </div>
+    <div class="chart-area">
+      <svg width="240" height="130" viewBox="0 0 240 130">
+        <line x1="70" y1="20" x2="70" y2="100" stroke="#00e676" stroke-width="2"/>
+        <rect x="58" y="25" width="24" height="65" fill="#00e676" rx="2"/>
+        <line x1="120" y1="40" x2="120" y2="85" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="110" y="45" width="20" height="35" fill="#ff1744" rx="2"/>
+        <text x="50" y="118" fill="#546e7a" font-size="9">Mother Bar</text>
+        <text x="103" y="118" fill="#546e7a" font-size="9">Inside Bar</text>
+        <text x="50" y="130" fill="#ffd600" font-size="9">Inside Bar সম্পূর্ণ Mother Bar এর ভেতরে!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Inside Bar</strong> হলো এমন candle যেটা সম্পূর্ণভাবে আগের candle (Mother Bar) এর ভেতরে থাকে। এটা market consolidation দেখায়।<br><br>
+        Breakout এর আগে market "শ্বাস নিচ্ছে"। Mother Bar এর উপরে break হলে BUY, নিচে break হলে SELL।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">BUY</span><span class="trade-val v-buy">Mother Bar High এর উপরে break এ</span></div>
+        <div class="trade-row"><span class="trade-label">SELL</span><span class="trade-val v-sell">Mother Bar Low এর নিচে break এ</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-warn">Mother Bar এর opposite side এ</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Harami -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">13. HARAMI (Pregnant)</span>
+      <span class="signal-badge neutral">↕️ REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="20" y="12" fill="#00e676" font-size="9">Bullish Harami</text>
+        <rect x="40" y="20" width="28" height="70" fill="#ff1744" rx="2"/>
+        <line x1="54" y1="15" x2="54" y2="95" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="85" y="40" width="20" height="30" fill="#00e676" rx="2"/>
+        <text x="35" y="115" fill="#546e7a" font-size="8">Big Red → Small Green</text>
+        <text x="35" y="128" fill="#00e676" font-size="8">Downtrend এ = BUY</text>
+
+        <text x="160" y="12" fill="#ff1744" font-size="9">Bearish Harami</text>
+        <rect x="175" y="20" width="28" height="70" fill="#00e676" rx="2"/>
+        <line x1="189" y1="15" x2="189" y2="95" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="220" y="40" width="20" height="30" fill="#ff1744" rx="2"/>
+        <text x="168" y="115" fill="#546e7a" font-size="8">Big Green → Small Red</text>
+        <text x="168" y="128" fill="#ff1744" font-size="8">Uptrend এ = SELL</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        "Harami" মানে বাংলায় "গর্ভবতী" — বড় candle এর ভেতরে ছোট candle আটকে আছে।<br><br>
+        <strong>Bullish Harami:</strong> বড় লাল candle এর পরে ছোট সবুজ candle — Downtrend শেষ হতে পারে।<br>
+        <strong>Bearish Harami:</strong> বড় সবুজ এর পরে ছোট লাল — Uptrend শেষ হতে পারে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Confirmation</span><span class="trade-val v-warn">৩য় candle দিয়ে confirm করো</span></div>
+        <div class="trade-row"><span class="trade-label">Strength</span><span class="trade-val v-info">Engulfing এর চেয়ে দুর্বল</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three White Soldiers / Three Black Crows -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">14. THREE SOLDIERS & THREE CROWS</span>
+      <span class="signal-badge neutral">💪 STRONG TREND</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <text x="15" y="12" fill="#00e676" font-size="9">Three White Soldiers</text>
+        <rect x="20" y="70" width="22" height="40" fill="#00e676" rx="2"/>
+        <rect x="52" y="50" width="22" height="40" fill="#00e676" rx="2"/>
+        <rect x="84" y="30" width="22" height="40" fill="#00e676" rx="2"/>
+        <text x="20" y="125" fill="#00e676" font-size="8">= Strong BUY</text>
+
+        <text x="155" y="12" fill="#ff1744" font-size="9">Three Black Crows</text>
+        <rect x="160" y="20" width="22" height="40" fill="#ff1744" rx="2"/>
+        <rect x="192" y="40" width="22" height="40" fill="#ff1744" rx="2"/>
+        <rect x="224" y="60" width="22" height="40" fill="#ff1744" rx="2"/>
+        <text x="160" y="125" fill="#ff1744" font-size="8">= Strong SELL</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Three White Soldiers:</strong> ৩টি ক্রমবর্ধমান সবুজ candle — শক্তিশালী Bullish momentum। Reversal এর পরে দেখলে BUY trend শুরু।<br><br>
+        <strong>Three Black Crows:</strong> ৩টি ক্রমহ্রাসমান লাল candle — শক্তিশালী Bearish momentum। Reversal এর পরে দেখলে SELL trend শুরু।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Soldiers</span><span class="trade-val v-buy">৩য় candle close এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Crows</span><span class="trade-val v-sell">৩য় candle close এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Note</span><span class="trade-val v-warn">Overextended হলে pullback আসতে পারে</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHART 1 ========== -->
+<div class="section" id="chart1">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 05</div>
+    <div class="chapter-title">Chart Patterns — Part 1</div>
+    <div class="chapter-desc">Reversal Patterns — Trend পরিবর্তনের শক্তিশালী সংকেত।</div>
+  </div>
+
+  <!-- Head and Shoulders -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">15. HEAD & SHOULDERS</span>
+      <span class="signal-badge bearish">📉 BEARISH REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="300" height="130" viewBox="0 0 300 130">
+        <line x1="20" y1="80" x2="280" y2="80" stroke="#1a2332" stroke-width="1"/>
+        <line x1="30" y1="68" x2="220" y2="68" stroke="#ffd600" stroke-width="1" stroke-dasharray="4"/>
+        <polyline points="10,90 40,55 65,68 100,20 135,68 165,55 195,68" fill="none" stroke="#00b0ff" stroke-width="2.5"/>
+        <polyline points="195,68 230,95 260,110" fill="none" stroke="#ff1744" stroke-width="2" stroke-dasharray="5"/>
+        <text x="35" y="48" fill="#546e7a" font-size="9">LS</text>
+        <text x="97" y="14" fill="#546e7a" font-size="9">HEAD</text>
+        <text x="162" y="48" fill="#546e7a" font-size="9">RS</text>
+        <text x="100" y="63" fill="#ffd600" font-size="8">━━ Neckline ━━</text>
+        <text x="230" y="108" fill="#ff1744" font-size="9">SELL!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        ৩টি চূড়া — মাঝেরটা (Head) সবচেয়ে উঁচু, দুইপাশে দুটো কাঁধ (Shoulder) প্রায় সমান উচ্চতায়। এটা Uptrend শেষ হওয়ার সবচেয়ে বিশ্বস্ত সংকেত।<br><br>
+        <strong>Neckline</strong> হলো দুটো valley কে সংযুক্ত করা line। এটা break করলেই SELL!
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-sell">Neckline break এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-buy">Right Shoulder এর উপরে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-sell">Head থেকে Neckline এর দূরত্ব নিচে</span></div>
+        <div class="trade-row"><span class="trade-label">Retest</span><span class="trade-val v-info">Break এর পরে Neckline retest এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inverse H&S -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">16. INVERSE HEAD & SHOULDERS</span>
+      <span class="signal-badge bullish">📈 BULLISH REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="300" height="130" viewBox="0 0 300 130">
+        <line x1="30" y1="55" x2="220" y2="55" stroke="#ffd600" stroke-width="1" stroke-dasharray="4"/>
+        <polyline points="10,40 40,75 65,55 100,110 135,55 165,75 195,55" fill="none" stroke="#00b0ff" stroke-width="2.5"/>
+        <polyline points="195,55 230,35 260,18" fill="none" stroke="#00e676" stroke-width="2" stroke-dasharray="5"/>
+        <text x="35" y="82" fill="#546e7a" font-size="9">LS</text>
+        <text x="97" y="125" fill="#546e7a" font-size="9">HEAD</text>
+        <text x="162" y="82" fill="#546e7a" font-size="9">RS</text>
+        <text x="100" y="50" fill="#ffd600" font-size="8">━━ Neckline ━━</text>
+        <text x="238" y="15" fill="#00e676" font-size="9">BUY!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        Head & Shoulders এর উল্টো — ৩টি valley, মাঝেরটা সবচেয়ে নিচে। Downtrend শেষ হওয়ার সবচেয়ে শক্তিশালী সংকেত।<br><br>
+        Neckline break করলেই <strong>শক্তিশালী BUY!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">Neckline break এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Right Shoulder এর নিচে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-buy">Head থেকে Neckline এর দূরত্ব উপরে</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Double Top & Bottom -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">17. DOUBLE TOP (M Pattern)</span>
+      <span class="signal-badge bearish">📉 BEARISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="240" height="130" viewBox="0 0 240 130">
+        <line x1="30" y1="78" x2="200" y2="78" stroke="#ffd600" stroke-width="1" stroke-dasharray="4"/>
+        <polyline points="10,100 50,25 95,78 140,25 185,78" fill="none" stroke="#00b0ff" stroke-width="2.5"/>
+        <polyline points="185,78 215,105" fill="none" stroke="#ff1744" stroke-width="2" stroke-dasharray="5"/>
+        <text x="42" y="18" fill="#546e7a" font-size="9">Top 1</text>
+        <text x="132" y="18" fill="#546e7a" font-size="9">Top 2</text>
+        <text x="85" y="73" fill="#ffd600" font-size="8">Neckline</text>
+        <text x="205" y="118" fill="#ff1744" font-size="9">SELL!</text>
+        <text x="70" y="128" fill="#546e7a" font-size="9">"M" এর মতো দেখতে</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        দাম একই উচ্চতায় দুইবার উঠে ব্যর্থ হয়। দেখতে "M" অক্ষরের মতো।<br><br>
+        মানে — Resistance এত শক্তিশালী যে দাম দুইবার চেষ্টা করেও break করতে পারেনি। <strong>Neckline break = SELL!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-sell">Neckline break এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-buy">দুই Top এর উপরে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-sell">Top থেকে Neckline এর দূরত্ব নিচে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">18. DOUBLE BOTTOM (W Pattern)</span>
+      <span class="signal-badge bullish">📈 BULLISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="240" height="130" viewBox="0 0 240 130">
+        <line x1="30" y1="48" x2="200" y2="48" stroke="#ffd600" stroke-width="1" stroke-dasharray="4"/>
+        <polyline points="10,28 50,105 95,48 140,105 185,48" fill="none" stroke="#00b0ff" stroke-width="2.5"/>
+        <polyline points="185,48 215,22" fill="none" stroke="#00e676" stroke-width="2" stroke-dasharray="5"/>
+        <text x="38" y="118" fill="#546e7a" font-size="9">Bot 1</text>
+        <text x="128" y="118" fill="#546e7a" font-size="9">Bot 2</text>
+        <text x="85" y="43" fill="#ffd600" font-size="8">Neckline</text>
+        <text x="205" y="20" fill="#00e676" font-size="9">BUY!</text>
+        <text x="70" y="128" fill="#546e7a" font-size="9">"W" এর মতো দেখতে</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        দাম একই নিম্নে দুইবার নেমে ব্যর্থ হয়। দেখতে "W" অক্ষরের মতো।<br><br>
+        মানে — Support এত শক্তিশালী যে দাম দুইবার ধরা দেয়নি। <strong>Neckline break = BUY!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">Neckline break এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">দুই Bottom এর নিচে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-buy">Bottom থেকে Neckline এর দূরত্ব উপরে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Triple Top/Bottom -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">19. TRIPLE TOP & BOTTOM</span>
+      <span class="signal-badge neutral">💪 VERY STRONG</span>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        Double Top/Bottom এর মতোই কিন্তু তিনবার একই level ছোঁয়। এটা আরো <strong>শক্তিশালী</strong> signal কারণ তিনবার চেষ্টা করেও break করতে পারেনি।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Triple Top</span><span class="trade-val v-sell">Neckline break এ Strong SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Triple Bottom</span><span class="trade-val v-buy">Neckline break এ Strong BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐ Double এর চেয়ে বেশি</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== CHART 2 ========== -->
+<div class="section" id="chart2">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 06</div>
+    <div class="chapter-title">Chart Patterns — Part 2</div>
+    <div class="chapter-desc">Continuation Patterns — Trend চলতে থাকার সংকেত।</div>
+  </div>
+
+  <!-- Triangles -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">20. ASCENDING TRIANGLE</span>
+      <span class="signal-badge bullish">📈 BULLISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <line x1="20" y1="35" x2="200" y2="35" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="5"/>
+        <line x1="20" y1="100" x2="200" y2="35" stroke="#00e676" stroke-width="1.5" stroke-dasharray="5"/>
+        <polyline points="20,100 50,35 75,78 105,35 125,62 155,35 180,35" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="180,35 220,10" fill="none" stroke="#00e676" stroke-width="2.5"/>
+        <text x="15" y="28" fill="#ff1744" font-size="9">Flat Resistance</text>
+        <text x="15" y="115" fill="#00e676" font-size="9">Rising Support</text>
+        <text x="208" y="9" fill="#00e676" font-size="9">BREAK!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        উপরে flat resistance, নিচে উঠতে থাকা support। দাম ক্রমশ resistance এর কাছে চাপ তৈরি করছে।<br><br>
+        Resistance break করলে <strong>শক্তিশালী BUY!</strong> বেশিরভাগ ক্ষেত্রে উপরে break করে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">Resistance break এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Triangle এর ভেতরে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-buy">Triangle এর উচ্চতা সমান দূরত্ব</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">21. DESCENDING TRIANGLE</span>
+      <span class="signal-badge bearish">📉 BEARISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <line x1="20" y1="95" x2="200" y2="95" stroke="#00e676" stroke-width="1.5" stroke-dasharray="5"/>
+        <line x1="20" y1="25" x2="200" y2="95" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="5"/>
+        <polyline points="20,25 50,95 75,52 105,95 128,68 158,95 180,95" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="180,95 220,118" fill="none" stroke="#ff1744" stroke-width="2.5"/>
+        <text x="15" y="18" fill="#ff1744" font-size="9">Falling Resistance</text>
+        <text x="15" y="115" fill="#00e676" font-size="9">Flat Support</text>
+        <text x="205" y="130" fill="#ff1744" font-size="9">BREAK!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        নিচে flat support, উপরে নামতে থাকা resistance। Support break করলে <strong>শক্তিশালী SELL!</strong>
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-sell">Support break এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-buy">Triangle এর ভেতরে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-sell">Triangle এর উচ্চতা সমান নিচে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">22. SYMMETRICAL TRIANGLE</span>
+      <span class="signal-badge neutral">⚡ BREAKOUT</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <line x1="20" y1="20" x2="180" y2="65" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="5"/>
+        <line x1="20" y1="110" x2="180" y2="65" stroke="#00e676" stroke-width="1.5" stroke-dasharray="5"/>
+        <polyline points="20,20 55,95 85,35 115,80 140,50 165,65" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="165,65 200,35" fill="none" stroke="#00e676" stroke-width="2" stroke-dasharray="5"/>
+        <polyline points="165,65 200,95" fill="none" stroke="#ff1744" stroke-width="2" stroke-dasharray="5"/>
+        <text x="188" y="30" fill="#00e676" font-size="9">UP?</text>
+        <text x="188" y="105" fill="#ff1744" font-size="9">DOWN?</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        দুইদিক থেকে সংকুচিত হচ্ছে। কোনদিকে break হবে আগে থেকে বলা যায় না।<br><br>
+        Trend এর দিকে break হওয়ার সম্ভাবনা বেশি। Break confirm হলে সেই দিকে trade নাও।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Strategy</span><span class="trade-val v-warn">Break confirm হওয়ার পরে trade নাও</span></div>
+        <div class="trade-row"><span class="trade-label">Upside Break</span><span class="trade-val v-buy">BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Downside Break</span><span class="trade-val v-sell">SELL</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Flag & Pennant -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">23. BULL FLAG & BEAR FLAG</span>
+      <span class="signal-badge neutral">🚩 CONTINUATION</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <!-- Bull Flag -->
+        <text x="10" y="12" fill="#00e676" font-size="9">Bull Flag</text>
+        <line x1="20" y1="110" x2="75" y2="20" stroke="#00e676" stroke-width="3"/>
+        <line x1="75" y1="20" x2="115" y2="38" stroke="#ffd600" stroke-width="1.5"/>
+        <line x1="75" y1="38" x2="115" y2="56" stroke="#ffd600" stroke-width="1.5"/>
+        <polyline points="75,20 88,30 98,24 108,34 115,28" fill="none" stroke="#00b0ff" stroke-width="1.5"/>
+        <polyline points="115,28 145,5" fill="none" stroke="#00e676" stroke-width="2.5"/>
+        <text x="140" y="4" fill="#00e676" font-size="8">BUY!</text>
+
+        <!-- Bear Flag -->
+        <text x="165" y="12" fill="#ff1744" font-size="9">Bear Flag</text>
+        <line x1="175" y1="20" x2="230" y2="110" stroke="#ff1744" stroke-width="3"/>
+        <line x1="230" y1="110" x2="265" y2="92" stroke="#ffd600" stroke-width="1.5"/>
+        <line x1="230" y1="92" x2="265" y2="74" stroke="#ffd600" stroke-width="1.5"/>
+        <text x="255" y="72" fill="#ff1744" font-size="8">SELL!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        শক্তিশালী move (Flagpole) এর পরে ছোট consolidation (Flag)। এটা <strong>Continuation pattern</strong> — trend এর মাঝে বিরতি।<br><br>
+        <strong>Bull Flag:</strong> উপরে উঠে, একটু নামে, আবার উপরে।<br>
+        <strong>Bear Flag:</strong> নিচে নামে, একটু উঠে, আবার নামে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Bull Flag Entry</span><span class="trade-val v-buy">Flag উপরে break এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Bear Flag Entry</span><span class="trade-val v-sell">Flag নিচে break এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-info">Flagpole এর সমান দূরত্ব</span></div>
+        <div class="trade-row"><span class="trade-label">Reliability</span><span class="trade-val v-warn">⭐⭐⭐⭐⭐</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cup and Handle -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">24. CUP AND HANDLE</span>
+      <span class="signal-badge bullish">📈 BULLISH</span>
+    </div>
+    <div class="chart-area">
+      <svg width="300" height="130" viewBox="0 0 300 130">
+        <polyline points="10,30 30,50 55,85 80,100 110,100 135,85 160,50 185,30" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="185,30 200,45 215,38 230,30" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="230,30 270,5" fill="none" stroke="#00e676" stroke-width="2.5"/>
+        <text x="80" y="120" fill="#546e7a" font-size="9">CUP (U shape)</text>
+        <text x="185" y="55" fill="#546e7a" font-size="9">Handle</text>
+        <text x="258" y="4" fill="#00e676" font-size="9">BUY!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        দাম নামে, "U" shape তৈরি করে উঠে, তারপর ছোট একটু নামে (Handle), তারপর break করে উপরে।<br><br>
+        এটা দীর্ঘমেয়াদী <strong>শক্তিশালী BUY</strong> setup — বেশিরভাগ বড় move এভাবে শুরু হয়।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Entry</span><span class="trade-val v-buy">Handle থেকে break এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-sell">Handle এর Low এর নিচে</span></div>
+        <div class="trade-row"><span class="trade-label">TP</span><span class="trade-val v-buy">Cup এর depth সমান উপরে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wedge -->
+  <div class="pattern-card">
+    <div class="pattern-header">
+      <span class="pattern-name">25. RISING & FALLING WEDGE</span>
+      <span class="signal-badge neutral">↕️ REVERSAL</span>
+    </div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <!-- Rising Wedge = Bearish -->
+        <text x="10" y="12" fill="#ff1744" font-size="9">Rising Wedge (Bearish)</text>
+        <line x1="10" y1="90" x2="130" y2="25" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="10" y1="110" x2="130" y2="55" stroke="#ff1744" stroke-width="1.5" stroke-dasharray="4"/>
+        <polyline points="10,110 35,80 60,70 85,45 110,35 130,30" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="130,30 155,75" fill="none" stroke="#ff1744" stroke-width="2.5"/>
+        <text x="148" y="88" fill="#ff1744" font-size="8">SELL!</text>
+
+        <!-- Falling Wedge = Bullish -->
+        <text x="165" y="12" fill="#00e676" font-size="9">Falling Wedge (Bullish)</text>
+        <line x1="165" y1="25" x2="265" y2="75" stroke="#00e676" stroke-width="1.5" stroke-dasharray="4"/>
+        <line x1="165" y1="40" x2="265" y2="100" stroke="#00e676" stroke-width="1.5" stroke-dasharray="4"/>
+        <polyline points="165,25 185,55 205,60 225,78 245,85 265,90" fill="none" stroke="#00b0ff" stroke-width="2"/>
+        <polyline points="265,90 275,60" fill="none" stroke="#00e676" stroke-width="2.5"/>
+        <text x="270" y="55" fill="#00e676" font-size="8">BUY!</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Rising Wedge:</strong> দুইটি উপরে যাওয়া converging line — দেখতে bullish কিন্তু আসলে bearish! Break নিচে হলে SELL।<br><br>
+        <strong>Falling Wedge:</strong> দুইটি নিচে যাওয়া converging line — দেখতে bearish কিন্তু আসলে bullish! Break উপরে হলে BUY।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Rising Wedge</span><span class="trade-val v-sell">Downside break এ SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Falling Wedge</span><span class="trade-val v-buy">Upside break এ BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Trick</span><span class="trade-val v-warn">দেখতে যা মনে হয় তার উল্টো!</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SMC ========== -->
+<div class="section" id="smc">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 07</div>
+    <div class="chapter-title">Smart Money Concept (SMC)</div>
+    <div class="chapter-desc">Professional traders যেভাবে ভাবে — ICT, Order Block, FVG, Liquidity।</div>
+  </div>
+
+  <div class="info-box info-yellow">
+    💡 Smart Money = Banks, Hedge Funds, Institutional Traders। তারা Market এ সবচেয়ে বেশি টাকা রাখে। তাদের footprint বুঝতে পারলেই profitable trading সম্ভব!
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">ORDER BLOCK</span><span class="signal-badge neutral">🏦 INSTITUTIONAL</span></div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <!-- Bullish OB -->
+        <rect x="20" y="80" width="40" height="30" fill="rgba(0,230,118,0.2)" stroke="#00e676" stroke-width="1.5" rx="2"/>
+        <text x="22" y="95" fill="#00e676" font-size="8">Bullish</text>
+        <text x="22" y="106" fill="#00e676" font-size="8">OB</text>
+        <polyline points="60,95 90,50 120,60 150,20" fill="none" stroke="#00e676" stroke-width="2"/>
+        <line x1="20" y1="80" x2="150" y2="80" stroke="#00e676" stroke-width="0.5" stroke-dasharray="3"/>
+        <line x1="20" y1="110" x2="150" y2="110" stroke="#00e676" stroke-width="0.5" stroke-dasharray="3"/>
+
+        <!-- Bearish OB -->
+        <rect x="180" y="20" width="40" height="30" fill="rgba(255,23,68,0.2)" stroke="#ff1744" stroke-width="1.5" rx="2"/>
+        <text x="182" y="35" fill="#ff1744" font-size="8">Bearish</text>
+        <text x="182" y="46" fill="#ff1744" font-size="8">OB</text>
+        <polyline points="170,80 185,60 210,50 220,35" fill="none" stroke="#ff1744" stroke-width="2"/>
+        <polyline points="220,35 240,70 260,90" fill="none" stroke="#ff1744" stroke-width="2"/>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Order Block</strong> হলো সেই last candle যেখান থেকে বড় institutional move শুরু হয়েছিল। Smart Money এখানে বড় orders দিয়েছিল।<br><br>
+        <strong>Bullish OB:</strong> বড় উপরের move এর আগের last bearish candle।<br>
+        <strong>Bearish OB:</strong> বড় নিচের move এর আগের last bullish candle।<br><br>
+        দাম যখন এই zone এ ফিরে আসে — Smart Money আবার trade নেয়!
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Bullish OB</span><span class="trade-val v-buy">OB zone এ retest হলে BUY</span></div>
+        <div class="trade-row"><span class="trade-label">Bearish OB</span><span class="trade-val v-sell">OB zone এ retest হলে SELL</span></div>
+        <div class="trade-row"><span class="trade-label">Confirmation</span><span class="trade-val v-warn">Lower TF এ Bullish/Bearish candle দেখো</span></div>
+        <div class="trade-row"><span class="trade-label">SL</span><span class="trade-val v-info">OB zone এর বাইরে</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">FVG — FAIR VALUE GAP</span><span class="signal-badge neutral">⚡ IMBALANCE</span></div>
+    <div class="chart-area">
+      <svg width="280" height="130" viewBox="0 0 280 130">
+        <rect x="80" y="40" width="120" height="30" fill="rgba(0,176,255,0.15)" stroke="#00b0ff" stroke-width="1.5" rx="2" stroke-dasharray="4"/>
+        <text x="95" y="58" fill="#00b0ff" font-size="9">FVG Zone (Gap)</text>
+        <rect x="20" y="70" width="28" height="50" fill="#ff1744" rx="2"/>
+        <line x1="34" y1="65" x2="34" y2="125" stroke="#ff1744" stroke-width="1.5"/>
+        <rect x="130" y="15" width="28" height="50" fill="#00e676" rx="2"/>
+        <line x1="144" y1="10" x2="144" y2="70" stroke="#00e676" stroke-width="1.5"/>
+        <rect x="220" y="50" width="22" height="35" fill="#ff1744" rx="2" opacity="0.7"/>
+        <text x="15" y="130" fill="#546e7a" font-size="8">Candle 1</text>
+        <text x="80" y="90" fill="#00b0ff" font-size="8">Gap ↑</text>
+        <text x="125" y="130" fill="#546e7a" font-size="8">Candle 3</text>
+        <text x="210" y="100" fill="#546e7a" font-size="8">Fill</text>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>FVG</strong> হলো এমন একটি zone যেখানে দাম এত দ্রুত গেছে যে কোনো transaction হয়নি। Candle 1 এর High এবং Candle 3 এর Low এর মধ্যের gap।<br><br>
+        Market সবসময় এই gap <strong>"fill"</strong> করতে ফিরে আসে। এটাই entry এর সুযোগ!
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Bullish FVG</span><span class="trade-val v-buy">Gap fill হলে BUY নাও</span></div>
+        <div class="trade-row"><span class="trade-label">Bearish FVG</span><span class="trade-val v-sell">Gap fill হলে SELL নাও</span></div>
+        <div class="trade-row"><span class="trade-label">Best Use</span><span class="trade-val v-info">Order Block এর সাথে মিললে শক্তিশালী</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">LIQUIDITY — BUY/SELL SIDE</span><span class="signal-badge neutral">💧 LIQUIDITY HUNT</span></div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Liquidity</strong> হলো সেই জায়গা যেখানে অনেক Stop Loss order জমে আছে। Smart Money এই orders "নিতে" এসে দাম সেই দিকে নিয়ে যায়।<br><br>
+        <strong>Buy-side Liquidity:</strong> Previous High এর উপরে — অনেক Buy Stop আছে। Smart Money উপরে নিয়ে সেগুলো নেয়।<br>
+        <strong>Sell-side Liquidity:</strong> Previous Low এর নিচে — অনেক Sell Stop আছে। Smart Money নিচে নিয়ে সেগুলো নেয়।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Strategy</span><span class="trade-val v-warn">Liquidity নেওয়ার পরে reversal trade নাও</span></div>
+        <div class="trade-row"><span class="trade-label">Stop Hunt</span><span class="trade-val v-info">SL নিয়ে দাম ফিরে আসলে entry নাও</span></div>
+        <div class="trade-row"><span class="trade-label">EQH/EQL</span><span class="trade-val v-warn">Equal Highs/Lows = Strong Liquidity Zone</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">BOS & CHoCH</span><span class="signal-badge neutral">🔄 STRUCTURE</span></div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>BOS (Break of Structure):</strong> Trend এর দিকে আগের High বা Low break হয়। মানে Trend continue করছে।<br><br>
+        <strong>CHoCH (Change of Character):</strong> Counter-trend দিকে structure break হয়। মানে Trend পরিবর্তন হতে পারে!<br><br>
+        Downtrend এ Bullish CHoCH দেখলে BUY এর প্রস্তুতি নাও।<br>
+        Uptrend এ Bearish CHoCH দেখলে SELL এর প্রস্তুতি নাও।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">BOS</span><span class="trade-val v-info">Trend follow করো</span></div>
+        <div class="trade-row"><span class="trade-label">CHoCH</span><span class="trade-val v-warn">Reversal আসতে পারে — সতর্ক থাকো</span></div>
+        <div class="trade-row"><span class="trade-label">Best Use</span><span class="trade-val v-info">CHoCH এর পরে OB/FVG এ entry নাও</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">ACCUMULATION / MANIPULATION / DISTRIBUTION</span><span class="signal-badge neutral">🎭 AMD</span></div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Accumulation:</strong> Smart Money চুপচাপ Buy করছে — দাম sideways। Retail traders বুঝতে পারছে না।<br><br>
+        <strong>Manipulation:</strong> Smart Money দাম হঠাৎ নিচে নামিয়ে Retail এর SL নেয় — "Stop Hunt"। তারপর দাম উপরে যায়।<br><br>
+        <strong>Distribution:</strong> Smart Money Sell করছে — দাম উপরে যাচ্ছে মনে হলেও আসলে বড় players বের হচ্ছে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Accumulation</span><span class="trade-val v-buy">Sideways এর শেষে BUY এর জন্য অপেক্ষা</span></div>
+        <div class="trade-row"><span class="trade-label">Manipulation</span><span class="trade-val v-warn">False Breakout দেখলে সাবধান!</span></div>
+        <div class="trade-row"><span class="trade-label">Distribution</span><span class="trade-val v-sell">Retail euphoria তে SELL এর সুযোগ</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== FIBONACCI ========== -->
+<div class="section" id="fib">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 08</div>
+    <div class="chapter-title">Fibonacci Analysis</div>
+    <div class="chapter-desc">Mathematical levels — যেখানে দাম সবচেয়ে বেশি react করে।</div>
+  </div>
+
+  <div class="info-box info-blue">
+    💡 Fibonacci হলো প্রকৃতির গাণিতিক নিয়ম যা Trading এও কাজ করে। Swing High থেকে Swing Low পর্যন্ত draw করলে নির্দিষ্ট levels পাবে যেখানে দাম থামে।
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">FIBONACCI RETRACEMENT LEVELS</span><span class="signal-badge neutral">📐 KEY LEVELS</span></div>
+    <div class="chart-area">
+      <svg width="300" height="150" viewBox="0 0 300 150">
+        <line x1="20" y1="130" x2="280" y2="130" stroke="#1a2332" stroke-width="1"/>
+        <!-- Levels -->
+        <line x1="20" y1="20" x2="280" y2="20" stroke="#00e676" stroke-width="1.5"/>
+        <line x1="20" y1="50" x2="280" y2="50" stroke="#ffd600" stroke-width="1"/>
+        <line x1="20" y1="70" x2="280" y2="70" stroke="#ffd600" stroke-width="1.5"/>
+        <line x1="20" y1="88" x2="280" y2="88" stroke="#ff6d00" stroke-width="2"/>
+        <line x1="20" y1="104" x2="280" y2="104" stroke="#ffd600" stroke-width="1"/>
+        <line x1="20" y1="130" x2="280" y2="130" stroke="#ff1744" stroke-width="1.5"/>
+        <!-- Labels -->
+        <text x="225" y="17" fill="#00e676" font-size="10">0% — Swing High</text>
+        <text x="225" y="47" fill="#ffd600" font-size="10">23.6%</text>
+        <text x="225" y="67" fill="#ffd600" font-size="10">38.2% ⭐</text>
+        <text x="225" y="85" fill="#ff6d00" font-size="10">50% 🔥🔥</text>
+        <text x="225" y="101" fill="#ffd600" font-size="10">61.8% ⭐⭐</text>
+        <text x="225" y="127" fill="#ff1744" font-size="10">100% — Swing Low</text>
+        <!-- Arrow -->
+        <polyline points="30,20 50,50 80,30 110,70 150,88 180,80 210,104 240,130" fill="none" stroke="#00b0ff" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">0.236 (23.6%)</span><span class="trade-val v-info">দুর্বল level — কম reliable</span></div>
+        <div class="trade-row"><span class="trade-label">0.382 (38.2%) ⭐</span><span class="trade-val v-buy">ভালো entry zone — Shallow pullback</span></div>
+        <div class="trade-row"><span class="trade-label">0.5 (50%) 🔥</span><span class="trade-val v-warn">সবচেয়ে শক্তিশালী! এটা Fib না কিন্তু সেরা</span></div>
+        <div class="trade-row"><span class="trade-label">0.618 (61.8%) ⭐⭐</span><span class="trade-val v-buy">Golden Ratio — সবচেয়ে বেশি react করে</span></div>
+        <div class="trade-row"><span class="trade-label">0.786 (78.6%)</span><span class="trade-val v-warn">Deep pullback — এর পরে নামলে trend শেষ</span></div>
+        <div class="trade-row"><span class="trade-label">Best Zone</span><span class="trade-val v-warn">0.5-0.618 = "Golden Zone" 🎯</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">কীভাবে ব্যবহার করবে?</span><span class="signal-badge bullish">📋 HOW TO USE</span></div>
+    <div class="pattern-body">
+      <ul class="fancy-list">
+        <li><strong>Step 1:</strong> Swing High এবং Swing Low চিহ্নিত করো</li>
+        <li><strong>Step 2:</strong> Uptrend এ — High থেকে Low তে draw করো। Downtrend এ — Low থেকে High তে।</li>
+        <li><strong>Step 3:</strong> 0.382, 0.5, 0.618 level এ দাম থামছে কিনা দেখো</li>
+        <li><strong>Step 4:</strong> সেই level এ Candlestick Pattern বা Order Block থাকলে Entry নাও</li>
+        <li><strong>Step 5:</strong> SL = Fib level এর কিছুটা নিচে, TP = আগের High/Low</li>
+        <li><strong>Pro Tip:</strong> Support/Resistance + Fibonacci মিললে সেটা অনেক শক্তিশালী!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">FIBONACCI EXTENSION</span><span class="signal-badge bullish">🎯 TAKE PROFIT</span></div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        Extension levels ব্যবহার করো TP set করতে।
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">1.272 (127.2%)</span><span class="trade-val v-buy">TP1 — প্রথম target</span></div>
+        <div class="trade-row"><span class="trade-label">1.414 (141.4%)</span><span class="trade-val v-buy">TP2 — দ্বিতীয় target</span></div>
+        <div class="trade-row"><span class="trade-label">1.618 (161.8%)</span><span class="trade-val v-warn">TP3 — Golden Extension 🔥</span></div>
+        <div class="trade-row"><span class="trade-label">2.0 (200%)</span><span class="trade-val v-info">Strong move এর TP</span></div>
+        <div class="trade-row"><span class="trade-label">2.618 (261.8%)</span><span class="trade-val v-info">Extreme move এর TP</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ========== RISK ========== -->
+<div class="section" id="risk">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 09</div>
+    <div class="chapter-title">Risk Management</div>
+    <div class="chapter-desc">Trading এ টিকে থাকার একমাত্র উপায় — Risk control করা।</div>
+  </div>
+
+  <div class="info-box info-red">
+    ⚠️ Trading এ ৯০% মানুষ হারায় শুধুমাত্র Risk Management না জানার কারণে। Pattern জানার চেয়ে Risk Management বেশি গুরুত্বপূর্ণ!
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">THE GOLDEN RULES</span><span class="signal-badge neutral">📜 MUST FOLLOW</span></div>
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Per Trade Risk</span><span class="trade-val v-buy">সর্বোচ্চ ১-২% — এর বেশি কখনো না</span></div>
+        <div class="trade-row"><span class="trade-label">Risk:Reward</span><span class="trade-val v-buy">কমপক্ষে ১:২ — ১:৩ হলে সেরা</span></div>
+        <div class="trade-row"><span class="trade-label">Daily Loss Limit</span><span class="trade-val v-warn">৩-৫% এর বেশি হলে ট্রেডিং বন্ধ</span></div>
+        <div class="trade-row"><span class="trade-label">Stop Loss</span><span class="trade-val v-sell">সবসময় দিতে হবে — কোনো ব্যতিক্রম নেই</span></div>
+        <div class="trade-row"><span class="trade-label">Revenge Trade</span><span class="trade-val v-sell">Loss এর পরে বড় trade = সর্বনাশ</span></div>
+        <div class="trade-row"><span class="trade-label">Over-trading</span><span class="trade-val v-warn">দিনে ২-৩ quality trade যথেষ্ট</span></div>
+        <div class="trade-row"><span class="trade-label">FOMO</span><span class="trade-val v-sell">সুযোগ মিস হলে পরের trade এর অপেক্ষা</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">POSITION SIZING</span><span class="signal-badge neutral">📊 LOT CALCULATION</span></div>
+    <div class="pattern-body">
+      <div class="pattern-desc">
+        <strong>Formula:</strong> Lot Size = (Account Balance × Risk%) ÷ (SL in Pips × Pip Value)
+      </div>
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">Example</span><span class="trade-val v-info">$1000 account, 2% risk, 20 pip SL</span></div>
+        <div class="trade-row"><span class="trade-label">Risk Amount</span><span class="trade-val v-warn">$1000 × 2% = $20</span></div>
+        <div class="trade-row"><span class="trade-label">Lot Size</span><span class="trade-val v-buy">$20 ÷ (20 × $1) = 0.01 Lot (Micro)</span></div>
+        <div class="trade-row"><span class="trade-label">Rule</span><span class="trade-val v-warn">SL বড় হলে Lot Size ছোট করো</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">PSYCHOLOGY — মানসিক শক্তি</span><span class="signal-badge neutral">🧠 MINDSET</span></div>
+    <div class="pattern-body">
+      <ul class="fancy-list">
+        <li><strong>Loss accept করো:</strong> Loss trading এর স্বাভাবিক অংশ। ৪টির মধ্যে ২টি জিতলেও R:R ভালো হলে profitable।</li>
+        <li><strong>Plan তৈরি করো:</strong> Trade নেওয়ার আগেই Entry, SL, TP ঠিক করো।</li>
+        <li><strong>Journal রাখো:</strong> প্রতিটি trade লিখে রাখো — কেন নিলে, কী হলো।</li>
+        <li><strong>Screen থেকে সরো:</strong> Trade দেওয়ার পরে chart দেখা বন্ধ করো।</li>
+        <li><strong>Weekend শেখো:</strong> Weekend এ chart দেখো, analysis করো।</li>
+        <li><strong>Demo তে practice:</strong> নতুন strategy প্রথমে Demo account এ test করো।</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- ========== SETUP ========== -->
+<div class="section" id="setup">
+  <div class="chapter-header">
+    <div class="chapter-num">CHAPTER 10</div>
+    <div class="chapter-title">Complete Trade Setup Guide</div>
+    <div class="chapter-desc">Beginner থেকে Pro — সব কিছু একসাথে apply করার পদ্ধতি।</div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">TOP-DOWN ANALYSIS</span><span class="signal-badge bullish">📊 STEP BY STEP</span></div>
+    <div class="pattern-body">
+      <ul class="fancy-list">
+        <li><strong>Step 1 — Monthly/Weekly:</strong> Overall trend কোন দিকে? Major Support/Resistance কোথায়?</li>
+        <li><strong>Step 2 — Daily:</strong> Medium-term trend confirm। Key levels চিহ্নিত করো।</li>
+        <li><strong>Step 3 — H4:</strong> Trade direction confirm। Order Block, FVG খোঁজো।</li>
+        <li><strong>Step 4 — H1:</strong> Entry zone চিহ্নিত করো। Pattern দেখো।</li>
+        <li><strong>Step 5 — M15/M5:</strong> Precise entry নাও। Confirmation candle দেখো।</li>
+        <li><strong>Golden Rule:</strong> Higher TF এর বিরুদ্ধে কখনো trade নাও না!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">PERFECT TRADE CHECKLIST</span><span class="signal-badge bullish">✅ 7-POINT CHECK</span></div>
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">✅ 1. Trend</span><span class="trade-val v-info">Higher TF Trend confirm?</span></div>
+        <div class="trade-row"><span class="trade-label">✅ 2. Key Level</span><span class="trade-val v-info">Support/Resistance এ আছো?</span></div>
+        <div class="trade-row"><span class="trade-label">✅ 3. OB/FVG</span><span class="trade-val v-info">Order Block বা FVG আছে?</span></div>
+        <div class="trade-row"><span class="trade-label">✅ 4. Pattern</span><span class="trade-val v-info">Candlestick confirmation আছে?</span></div>
+        <div class="trade-row"><span class="trade-label">✅ 5. Fibonacci</span><span class="trade-val v-info">Golden Zone (0.5-0.618) এ আছো?</span></div>
+        <div class="trade-row"><span class="trade-label">✅ 6. R:R</span><span class="trade-val v-info">কমপক্ষে ১:২?</span></div>
+        <div class="trade-row"><span class="trade-label">✅ 7. News</span><span class="trade-val v-info">কোনো High Impact News নেই?</span></div>
+      </div>
+      <div class="info-box info-green" style="margin-top:12px;">
+        ৭টির মধ্যে ৫টি বা তার বেশি মিললে — Trade নাও! কম মিললে অপেক্ষা করো।
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">SESSION TIMING — Bangladesh</span><span class="signal-badge neutral">🌍 BEST TIMES</span></div>
+    <div class="pattern-body">
+      <div class="trade-info">
+        <div class="trade-row"><span class="trade-label">London Open 🔥</span><span class="trade-val v-buy">দুপুর ১টা — বিকেল ৪টা</span></div>
+        <div class="trade-row"><span class="trade-label">NY Open 🔥</span><span class="trade-val v-buy">সন্ধ্যা ৬টা — রাত ৯টা</span></div>
+        <div class="trade-row"><span class="trade-label">Overlap 🔥🔥</span><span class="trade-val v-warn">সন্ধ্যা ৬টা — রাত ১০টা BEST!</span></div>
+        <div class="trade-row"><span class="trade-label">Asian 😴</span><span class="trade-val v-sell">রাত ১১টা — সকাল ৮টা — কম volatile</span></div>
+        <div class="trade-row"><span class="trade-label">News Time ⚠️</span><span class="trade-val v-warn">High Impact News এ trade এড়িয়ে চলো</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="pattern-card">
+    <div class="pattern-header"><span class="pattern-name">LEARNING ROADMAP</span><span class="signal-badge bullish">🗺️ YOUR JOURNEY</span></div>
+    <div class="pattern-body">
+      <ul class="fancy-list">
+        <li><strong>Month 1-2 — Beginner:</strong> Candlestick patterns শেখো। Support/Resistance বোঝো। Demo account এ practice।</li>
+        <li><strong>Month 3-4 — Intermediate:</strong> Chart patterns শেখো। Trend following strategy practice করো। Small live account শুরু করো।</li>
+        <li><strong>Month 5-6 — Advanced:</strong> SMC শেখো। Multi-timeframe analysis practice। Consistent করো।</li>
+        <li><strong>Month 7-12 — Pro:</strong> নিজের trading system develop করো। Journal analyze করো। Scale up করো।</li>
+        <li><strong>সবচেয়ে গুরুত্বপূর্ণ:</strong> প্রতিদিন chart দেখো, শেখো, practice করো। Shortcut নেই!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="info-box info-yellow">
+    ⚠️ Disclaimer: এই guide শুধুমাত্র শিক্ষামূলক উদ্দেশ্যে। Trading এ risk আছে — নিজের বিচার এবং Risk Management সবসময় ব্যবহার করো। কোনো loss এর জন্য দায়ী নই।
+  </div>
+</div>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
